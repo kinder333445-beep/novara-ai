@@ -4,405 +4,243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
 <title>NOVARA AI</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090711;color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
-
-body {
-    background: #09090e;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+header{
+ padding:25px 20px 15px;
+ display:flex;justify-content:space-between;align-items:center;
 }
-
-.app {
-    max-width: 600px;
-    margin: auto;
-    padding: 24px 18px 35px;
+.logo{font-size:25px;font-weight:800;letter-spacing:1px}
+.logo span{color:#a879ff}
+.status{font-size:12px;color:#b9a2ff}
+main{padding:10px 18px 35px;max-width:650px;margin:auto}
+.welcome{
+ padding:25px 20px;border-radius:22px;
+ background:linear-gradient(135deg,#241345,#111024);
+ border:1px solid #39245c;
+ margin-bottom:25px;
 }
-
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 35px;
+.welcome h1{font-size:26px;margin:0 0 10px}
+.welcome p{color:#c4bad7;font-size:14px;line-height:1.5;margin:0}
+.section-title{font-size:18px;margin:25px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:#151220;border:1px solid #292337;
+ border-radius:17px;padding:18px 14px;
+ min-height:115px;cursor:pointer;
 }
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 1px;
+.card:active{background:#241936}
+.card .emoji{font-size:25px}
+.card h3{font-size:15px;margin:12px 0 5px}
+.card p{font-size:12px;color:#9e95ad;margin:0}
+button{
+ border:0;color:white;background:#8050d9;
+ padding:14px 18px;border-radius:13px;
+ font-size:14px;font-weight:bold;cursor:pointer;
 }
-
-.logo span {
-    color: #a879ff;
+button:disabled{opacity:.5}
+#chat{display:none}
+.back{background:#211b30;margin-bottom:18px}
+.messages{
+ height:55vh;overflow-y:auto;
+ display:flex;flex-direction:column;gap:12px;
+ padding:10px 2px 20px;
 }
-
-.avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 15px;
-    background: #241735;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
+.message{
+ max-width:88%;padding:13px 15px;
+ border-radius:16px;font-size:14px;
+ line-height:1.5;white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-
-.hero {
-    background: linear-gradient(135deg, #211334, #11101c);
-    border: 1px solid #392451;
-    border-radius: 24px;
-    padding: 25px 22px;
-    margin-bottom: 30px;
+.user{align-self:flex-end;background:#7041bc}
+.bot{align-self:flex-start;background:#1b1727;border:1px solid #30283e}
+.input-area{
+ display:flex;gap:8px;align-items:flex-end;
+ background:#171321;border:1px solid #352b45;
+ padding:9px;border-radius:16px;
 }
-
-.hero-label {
-    color: #b995ff;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 14px;
+textarea{
+ flex:1;background:transparent;color:white;
+ border:0;outline:0;resize:none;
+ font:14px Arial;min-height:42px;max-height:120px;
+ padding:12px 5px;
 }
-
-.hero h1 {
-    font-size: 29px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #aaa5b7;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.section-title {
-    font-size: 19px;
-    margin-bottom: 16px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.card {
-    background: #14141d;
-    border: 1px solid #282532;
-    border-radius: 19px;
-    padding: 18px 15px;
-    min-height: 145px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.card:active {
-    transform: scale(0.97);
-    background: #211a2d;
-}
-
-.card-icon {
-    font-size: 27px;
-    margin-bottom: 17px;
-}
-
-.card h3 {
-    font-size: 15px;
-    margin-bottom: 7px;
-}
-
-.card p {
-    color: #888493;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.status {
-    display: inline-block;
-    margin-top: 12px;
-    color: #b995ff;
-    font-size: 10px;
-}
-
-.footer {
-    text-align: center;
-    color: #65616e;
-    font-size: 11px;
-    margin-top: 35px;
-}
-
-/* CHAT */
-
-#chatScreen {
-    display: none;
-}
-
-.back {
-    background: #191722;
-    border: 1px solid #302b3b;
-    color: white;
-    padding: 11px 16px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    cursor: pointer;
-}
-
-.chat-title {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.chat-subtitle {
-    color: #9993a5;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-.chat-window {
-    min-height: 300px;
-    max-height: 55vh;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    padding-bottom: 20px;
-}
-
-.message {
-    padding: 13px 15px;
-    border-radius: 16px;
-    max-width: 90%;
-    font-size: 14px;
-    line-height: 1.5;
-    white-space: pre-wrap;
-}
-
-.bot-message {
-    background: #191722;
-    align-self: flex-start;
-}
-
-.user-message {
-    background: #6841a5;
-    align-self: flex-end;
-}
-
-.chat-input {
-    display: flex;
-    gap: 9px;
-    position: sticky;
-    bottom: 10px;
-    background: #09090e;
-    padding-top: 10px;
-}
-
-.chat-input input {
-    flex: 1;
-    min-width: 0;
-    background: #191722;
-    border: 1px solid #302b3b;
-    border-radius: 14px;
-    padding: 14px;
-    color: white;
-    outline: none;
-    font-size: 14px;
-}
-
-.chat-input button {
-    background: #8855d6;
-    border: none;
-    border-radius: 14px;
-    color: white;
-    padding: 0 17px;
-    font-size: 18px;
-}
-
-#notice {
-    color: #aaa2b5;
-    font-size: 12px;
-    text-align: center;
-    margin-top: 15px;
-    line-height: 1.5;
-}
+#send{padding:13px 17px}
+.note{font-size:11px;color:#8f879b;text-align:center;margin-top:12px}
+.error{color:#ff9b9b}
 </style>
 </head>
 
 <body>
+<header>
+ <div class="logo">NOVARA <span>AI</span></div>
+ <div class="status">● AI SYSTEM</div>
+</header>
 
-<div class="app">
+<main>
+ <section id="home">
+  <div class="welcome">
+   <h1>Будущее начинается здесь.</h1>
+   <p>NOVARA AI — твой интеллектуальный помощник для учёбы, работы, идей и повседневных задач.</p>
+  </div>
 
-    <!-- HOME -->
+  <div class="section-title">Возможности</div>
 
-    <div id="homeScreen">
+  <div class="grid">
+   <div class="card" onclick="openChat()">
+    <div class="emoji">💬</div>
+    <h3>AI-чат</h3>
+    <p>Общайся с искусственным интеллектом</p>
+   </div>
 
-        <div class="header">
-            <div class="logo">NOVARA<span> AI</span></div>
-            <div class="avatar">✦</div>
-        </div>
+   <div class="card" onclick="notice('Анализ фото подключим следующим этапом.')">
+    <div class="emoji">📷</div>
+    <h3>Анализ фото</h3>
+    <p>Понимание изображений</p>
+   </div>
 
-        <div class="hero">
-            <div class="hero-label">YOUR PERSONAL AI</div>
-            <h1>Будущее начинается здесь.</h1>
-            <p>
-                Твой интеллектуальный помощник
-                для учёбы, творчества, работы
-                и повседневных задач.
-            </p>
-        </div>
+   <div class="card" onclick="notice('Генерацию изображений подключим следующим этапом.')">
+    <div class="emoji">🎨</div>
+    <h3>Генерация</h3>
+    <p>Создание изображений</p>
+   </div>
 
-        <h2 class="section-title">Возможности</h2>
+   <div class="card" onclick="notice('Работу с файлами подключим следующим этапом.')">
+    <div class="emoji">📁</div>
+    <h3>Файлы</h3>
+    <p>Работа с документами</p>
+   </div>
 
-        <div class="grid">
+   <div class="card" onclick="notice('Систему памяти подключим следующим этапом.')">
+    <div class="emoji">🧠</div>
+    <h3>Моя память</h3>
+    <p>Сохранение важного контекста</p>
+   </div>
 
-            <div class="card" onclick="openChat()">
-                <div class="card-icon">💬</div>
-                <h3>AI-чат</h3>
-                <p>Общайся с NOVARA AI</p>
-                <div class="status">Открыть →</div>
-            </div>
+   <div class="card" onclick="notice('Профиль появится в следующем обновлении.')">
+    <div class="emoji">👤</div>
+    <h3>Профиль</h3>
+    <p>Твой аккаунт NOVARA</p>
+   </div>
+  </div>
+ </section>
 
-            <div class="card" onclick="comingSoon()">
-                <div class="card-icon">📷</div>
-                <h3>Анализ фото</h3>
-                <p>Распознавание и решение задач</p>
-                <div class="status">Скоро</div>
-            </div>
+ <section id="chat">
+  <button class="back" onclick="closeChat()">← Назад</button>
+  <h2>💬 NOVARA AI</h2>
+  <div class="messages" id="messages">
+   <div class="message bot">Привет! Я NOVARA AI. Чем могу помочь?</div>
+  </div>
 
-            <div class="card" onclick="comingSoon()">
-                <div class="card-icon">🎨</div>
-                <h3>Генерация</h3>
-                <p>Создание изображений с ИИ</p>
-                <div class="status">Скоро</div>
-            </div>
-
-            <div class="card" onclick="comingSoon()">
-                <div class="card-icon">📁</div>
-                <h3>Файлы</h3>
-                <p>Работа с документами</p>
-                <div class="status">Скоро</div>
-            </div>
-
-            <div class="card" onclick="comingSoon()">
-                <div class="card-icon">🧠</div>
-                <h3>Моя память</h3>
-                <p>История и персональный контекст</p>
-                <div class="status">Скоро</div>
-            </div>
-
-            <div class="card" onclick="comingSoon()">
-                <div class="card-icon">👤</div>
-                <h3>Профиль</h3>
-                <p>Твой аккаунт NOVARA</p>
-                <div class="status">Скоро</div>
-            </div>
-
-        </div>
-
-        <div class="footer">
-            NOVARA AI · YOUR INTELLIGENT ASSISTANT
-        </div>
-
-    </div>
-
-    <!-- CHAT -->
-
-    <div id="chatScreen">
-
-        <button class="back" onclick="goHome()">
-            ← Назад
-        </button>
-
-        <h1 class="chat-title">AI-чат</h1>
-        <p class="chat-subtitle">
-            Общайся со своим интеллектуальным помощником
-        </p>
-
-        <div class="chat-window" id="chatWindow">
-            <div class="message bot-message">
-                Привет! Я NOVARA AI 🌸
-
-                Чем могу тебе помочь?
-            </div>
-        </div>
-
-        <div class="chat-input">
-            <input
-                id="userInput"
-                type="text"
-                placeholder="Напиши сообщение..."
-            >
-            <button onclick="sendMessage()">➤</button>
-        </div>
-
-        <div id="notice">
-            AI-подключение будет добавлено следующим этапом.
-        </div>
-
-    </div>
-
-</div>
+  <div class="input-area">
+   <textarea id="prompt" placeholder="Напиши сообщение..." rows="1"></textarea>
+   <button id="send" onclick="sendMessage()">➤</button>
+  </div>
+  <div class="note">NOVARA AI может допускать ошибки. Проверяй важную информацию.</div>
+ </section>
+</main>
 
 <script>
-
 const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
 
-if (tg) {
-    tg.ready();
-    tg.expand();
+const API_URL = "https://novaro.kinder333445.workers.dev/chat";
+
+let history = [];
+
+function notice(message){
+ if(tg?.showAlert) tg.showAlert(message);
+ else alert(message);
 }
 
-function openChat() {
-    document.getElementById("homeScreen").style.display = "none";
-    document.getElementById("chatScreen").style.display = "block";
+function openChat(){
+ document.getElementById("home").style.display="none";
+ document.getElementById("chat").style.display="block";
+ tg?.BackButton?.show();
 }
 
-function goHome() {
-    document.getElementById("chatScreen").style.display = "none";
-    document.getElementById("homeScreen").style.display = "block";
+function closeChat(){
+ document.getElementById("chat").style.display="none";
+ document.getElementById("home").style.display="block";
+ tg?.BackButton?.hide();
 }
 
-function comingSoon() {
-    alert("Эта функция появится в следующих обновлениях NOVARA AI.");
+tg?.BackButton?.onClick(closeChat);
+
+function addMessage(text, role){
+ const el=document.createElement("div");
+ el.className="message "+(role==="user"?"user":"bot");
+ el.textContent=text;
+ const box=document.getElementById("messages");
+ box.appendChild(el);
+ box.scrollTop=box.scrollHeight;
+ return el;
 }
 
-function sendMessage() {
+async function sendMessage(){
+ const input=document.getElementById("prompt");
+ const button=document.getElementById("send");
+ const text=input.value.trim();
 
-    const input = document.getElementById("userInput");
-    const text = input.value.trim();
+ if(!text || button.disabled) return;
 
-    if (!text) return;
+ if(!tg?.initData){
+  addMessage("Открой NOVARA AI через Telegram, чтобы пользоваться чатом.","bot");
+  return;
+ }
 
-    const windowChat = document.getElementById("chatWindow");
+ input.value="";
+ addMessage(text,"user");
+ history.push({role:"user",content:text});
 
-    const userMessage = document.createElement("div");
-    userMessage.className = "message user-message";
-    userMessage.textContent = text;
+ button.disabled=true;
+ const loading=addMessage("NOVARA думает...","bot");
 
-    windowChat.appendChild(userMessage);
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    initData:tg.initData,
+    messages:history.slice(-20)
+   })
+  });
 
-    input.value = "";
+  const data=await response.json();
 
-    const notice = document.getElementById("notice");
-    notice.textContent =
-        "Сообщение отображено. Подключение ИИ настроим следующим этапом.";
+  if(!response.ok || !data.ok){
+   throw new Error(data.error || "Ошибка сервера");
+  }
 
-    windowChat.scrollTop = windowChat.scrollHeight;
+  loading.textContent=data.reply;
+  history.push({role:"assistant",content:data.reply});
+  history=history.slice(-20);
+
+ }catch(error){
+  loading.textContent="Не удалось получить ответ: "+error.message;
+  loading.classList.add("error");
+ }finally{
+  button.disabled=false;
+  input.focus();
+ }
 }
 
-document.getElementById("userInput").addEventListener(
-    "keydown",
-    function(event) {
-        if (event.key === "Enter") sendMessage();
-    }
-);
-
+document.getElementById("prompt").addEventListener("keydown",e=>{
+ if(e.key==="Enter" && !e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+});
 </script>
-
 </body>
 </html>
