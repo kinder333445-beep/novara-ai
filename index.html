@@ -2,593 +2,1267 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#090711">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090812">
 <title>NOVARA AI</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-* {
- box-sizing: border-box;
+:root {
+  --bg: #090812;
+  --panel: #12101e;
+  --panel2: #191629;
+  --purple: #9565ff;
+  --purple2: #bd83ff;
+  --text: #f7f3ff;
+  --muted: #89839e;
+  --border: rgba(174,130,255,.15);
+  --app-height: 100dvh;
 }
 
-html, body {
- margin: 0;
- padding: 0;
- width: 100%;
- height: 100%;
- overflow: hidden;
- background: #090711;
- color: white;
- font-family: Arial, sans-serif;
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
- position: fixed;
- inset: 0;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(116,65,205,.22), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
 }
 
 .app {
- position: fixed;
- inset: 0;
- width: 100%;
- height: var(--app-height, 100dvh);
- display: flex;
- flex-direction: column;
- overflow: hidden;
- background: #090711;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: var(--app-height);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-header {
- height: 62px;
- min-height: 62px;
- padding: 0 18px;
- display: flex;
- align-items: center;
- justify-content: space-between;
+.header {
+  height: 66px;
+  min-height: 66px;
+  padding: 0 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,8,19,.78);
+  backdrop-filter: blur(20px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
 }
 
 .logo {
- font-size: 22px;
- font-weight: 800;
- letter-spacing: 1px;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,#a16aff,#6135bd);
+  box-shadow: 0 0 23px rgba(146,91,255,.4);
 }
 
-.logo span {
- color: #a879ff;
+.logo svg {
+  width: 25px;
+  height: 25px;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+  letter-spacing: 1px;
 }
 
 .status {
- color: #b9a2ff;
- font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a9e9c2;
+  font-size: 10px;
+  letter-spacing: .8px;
 }
 
-main {
- flex: 1 1 0;
- min-height: 0;
- overflow: hidden;
- padding: 0 15px;
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #54e69a;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #54e69a;
 }
 
-.screen {
- display: none;
- height: 100%;
- overflow-y: auto;
-}
-
-.screen.active {
- display: block;
-}
-
-#ai.screen.active {
- display: flex;
- flex-direction: column;
-}
-
-.welcome {
- flex-shrink: 0;
- margin: 7px 0 12px;
- padding: 18px;
- border-radius: 19px;
- background: linear-gradient(135deg,#241345,#111024);
- border: 1px solid #39245c;
-}
-
-.welcome h1 {
- font-size: 22px;
- margin: 0 0 8px;
-}
-
-.welcome p {
- color: #c4bad7;
- font-size: 13px;
- line-height: 1.5;
- margin: 0;
-}
-
-.chat-heading {
- font-size: 18px;
- font-weight: bold;
- padding: 9px 2px;
- flex-shrink: 0;
-}
-
-.messages {
- flex: 1 1 0;
- min-height: 60px;
- overflow-y: auto;
- display: flex;
- flex-direction: column;
- gap: 11px;
- padding: 8px 2px 14px;
-}
-
-.message {
- max-width: 88%;
- padding: 12px 14px;
- border-radius: 16px;
- font-size: 14px;
- line-height: 1.5;
- white-space: pre-wrap;
- overflow-wrap: anywhere;
-}
-
-.user {
- align-self: flex-end;
- background: #7041bc;
-}
-
-.bot {
- align-self: flex-start;
- background: #1b1727;
- border: 1px solid #30283e;
-}
-
-.input-area {
- display: flex;
- flex-shrink: 0;
- gap: 8px;
- align-items: flex-end;
- background: #171321;
- border: 1px solid #352b45;
- padding: 8px;
- border-radius: 16px;
- margin: 7px 0 8px;
-}
-
-textarea {
- flex: 1;
- min-width: 0;
- background: transparent;
- color: white;
- border: 0;
- outline: 0;
- resize: none;
- font: 14px Arial;
- min-height: 42px;
- max-height: 100px;
- padding: 12px 5px;
-}
-
-textarea::placeholder {
- color: #82798f;
-}
-
-#send {
- border: 0;
- color: white;
- background: #8050d9;
- padding: 13px 17px;
- border-radius: 12px;
- font-size: 17px;
-}
-
-#send:disabled {
- opacity: .5;
-}
-
-.note {
- font-size: 10px;
- color: #8f879b;
- text-align: center;
- padding-bottom: 5px;
- flex-shrink: 0;
-}
-
-.bottom-nav {
- position: relative;
- z-index: 10;
- display: grid;
- grid-template-columns: repeat(5, minmax(0, 1fr));
- gap: 3px;
- width: 100%;
- flex: 0 0 auto;
- margin-top: auto;
- padding: 8px 7px calc(8px + env(safe-area-inset-bottom, 0px));
- background: #100d19;
- border-top: 1px solid #292337;
-}
-
-.nav-item {
- border: 0;
- background: transparent;
- color: #898294;
- display: flex;
- flex-direction: column;
- align-items: center;
- justify-content: center;
- gap: 4px;
- padding: 7px 2px;
- border-radius: 13px;
- font-size: 10px;
- min-width: 0;
-}
-
-.nav-icon {
- font-size: 21px;
- line-height: 1.2;
-}
-
-.nav-item.active {
- color: white;
- background: #30204c;
-}
-
-.nav-item.active .nav-icon {
- color: #bd91ff;
+.main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
 }
 
 .page {
- padding: 12px 2px 25px;
+  display: none;
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px 17px 25px;
+  scrollbar-width: none;
 }
 
-.page h1 {
- font-size: 24px;
- margin: 12px 0 8px;
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-title {
+  font-size: 23px;
+  font-weight: 750;
+  margin: 2px 0 7px;
 }
 
 .page-description {
- color: #a49bad;
- font-size: 14px;
- line-height: 1.5;
- margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 23px;
 }
 
-.feature-card {
- background: #171321;
- border: 1px solid #30283e;
- border-radius: 18px;
- padding: 18px;
- margin-bottom: 12px;
+.section-label {
+  color: #a89cbe;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 23px 0 13px;
+  text-transform: uppercase;
 }
 
-.feature-icon {
- font-size: 30px;
- margin-bottom: 12px;
+.card {
+  background: linear-gradient(145deg,rgba(30,25,48,.95),rgba(17,15,29,.95));
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 16px;
 }
 
-.feature-card h3 {
- font-size: 16px;
- margin: 0 0 7px;
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 15%,rgba(158,95,255,.28),transparent 40%),
+    linear-gradient(135deg,#21163a,#151125);
+  border: 1px solid rgba(173,125,255,.25);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 22px;
 }
 
-.feature-card p {
- color: #a49bad;
- font-size: 13px;
- line-height: 1.5;
- margin: 0;
+.hero-card h2 {
+  font-size: 19px;
+  margin: 0 0 8px;
 }
 
-.profile-row {
- display: flex;
- align-items: center;
- gap: 13px;
- background: #171321;
- border: 1px solid #30283e;
- border-radius: 15px;
- padding: 16px;
- margin-bottom: 10px;
- font-size: 14px;
+.hero-card p {
+  color: #b7accb;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
 }
 
-.profile-icon {
- font-size: 23px;
+.hero-symbol {
+  position: absolute;
+  right: 15px;
+  top: 17px;
+  width: 58px;
+  height: 58px;
+  opacity: .8;
 }
 
-.empty-label {
- color: #a49bad;
- font-size: 12px;
- margin-top: 10px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.tool-card {
+  min-height: 116px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(145deg,#1b172b,#110f1c);
+  padding: 15px 13px;
+  text-align: left;
+  transition: .15s;
+}
+
+.tool-card:active {
+  transform: scale(.97);
+  background: #28203e;
+}
+
+.tool-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg,rgba(151,99,255,.22),rgba(94,59,160,.12));
+  border: 1px solid rgba(170,125,255,.2);
+  margin-bottom: 12px;
+}
+
+.tool-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.tool-name {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.tool-desc {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+svg.icon {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: url(#purpleGradient);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(155,102,255,.35));
+}
+
+.nav {
+  min-height: 73px;
+  padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  background: rgba(15,12,25,.96);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #77718b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 9px;
+}
+
+.nav-item svg {
+  width: 23px;
+  height: 23px;
+  transition: .2s;
+}
+
+.nav-item.active {
+  color: #c6a5ff;
+}
+
+.nav-item.active svg {
+  filter: drop-shadow(0 0 8px rgba(166,112,255,.9));
+  stroke-width: 2.1;
+}
+
+.chat-page {
+  padding: 18px 14px 12px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-page.active {
+  display: flex;
+}
+
+.chat-welcome {
+  text-align: center;
+  margin: auto 0;
+  padding: 15px;
+}
+
+.welcome-logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#a16aff,#5932ae);
+  box-shadow: 0 0 40px rgba(142,83,255,.3);
+}
+
+.welcome-logo svg {
+  width: 43px;
+  height: 43px;
+}
+
+.chat-welcome h2 {
+  font-size: 22px;
+  margin: 0 0 9px;
+}
+
+.chat-welcome p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 280px;
+  margin: auto;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 7px 2px 16px;
+  scrollbar-width: none;
+}
+
+.message {
+  max-width: 88%;
+  padding: 12px 14px;
+  border-radius: 17px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg,#7045bc,#56338f);
+  border-bottom-right-radius: 5px;
+}
+
+.message.ai {
+  align-self: flex-start;
+  background: #1b1729;
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 5px;
+}
+
+.composer-wrap {
+  padding: 10px 0 calc(5px + env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border-radius: 19px;
+  background: #191528;
+  border: 1px solid rgba(169,121,255,.24);
+}
+
+.composer input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+}
+
+.composer input::placeholder {
+  color: #777087;
+}
+
+.circle-btn {
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  border: 0;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: #28213b;
+}
+
+.circle-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.send-btn {
+  background: linear-gradient(145deg,#a16aff,#6941bd);
+  box-shadow: 0 0 13px rgba(145,91,255,.25);
+}
+
+.send-btn svg {
+  stroke: white;
+}
+
+.attach-menu {
+  display: none;
+  grid-template-columns: repeat(2,1fr);
+  gap: 9px;
+  padding: 10px 0;
+}
+
+.attach-menu.show {
+  display: grid;
+}
+
+.attach-option {
+  background: #1c172b;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.attach-option svg {
+  width: 20px;
+  height: 20px;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 11px;
+}
+
+.info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(145,94,255,.14);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.info-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.info-card h3 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.primary-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 700;
+  background: linear-gradient(110deg,#9560f0,#6840ba);
+  box-shadow: 0 5px 22px rgba(128,78,220,.2);
+}
+
+.profile-top {
+  text-align: center;
+  padding: 18px 0 22px;
+}
+
+.avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 25px;
+  margin: auto auto 13px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(145deg,#a16aff,#51318f);
+  box-shadow: 0 0 25px rgba(144,89,255,.25);
+}
+
+.profile-top h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+}
+
+.profile-top p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.stat-box {
+  padding: 17px 12px;
+  background: #191528;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.stat-number {
+  font-size: 22px;
+  font-weight: 800;
+  color: #c3a0ff;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #29213b;
+  border: 1px solid var(--border);
+  padding: 11px 16px;
+  border-radius: 13px;
+  font-size: 12px;
+  z-index: 20;
+  display: none;
+  max-width: 90%;
+  text-align: center;
+}
+
+.toast.show {
+  display: block;
+}
+
+.hidden-input {
+  display: none;
 }
 </style>
 </head>
 
 <body>
 
-<div class="app" id="app">
+<!-- SVG ICON LIBRARY -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="purpleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#d7baff"/>
+    <stop offset="48%" stop-color="#a879ff"/>
+    <stop offset="100%" stop-color="#7650db"/>
+  </linearGradient>
+</defs>
 
-<header>
- <div class="logo">NOVARA <span>AI</span></div>
- <div class="status">● AI SYSTEM</div>
+<symbol id="i-spark" viewBox="0 0 24 24">
+  <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/>
+  <path d="M19 15l1.2 2.8L23 19l-2.8 1.2L19 23l-1.2-2.8L15 19l2.8-1.2L19 15z"/>
+</symbol>
+
+<symbol id="i-chat" viewBox="0 0 24 24">
+  <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5z"/>
+  <path d="M8 11h.01M12 11h.01M16 11h.01"/>
+</symbol>
+
+<symbol id="i-grid" viewBox="0 0 24 24">
+  <rect x="3" y="3" width="7" height="7" rx="2"/>
+  <rect x="14" y="3" width="7" height="7" rx="2"/>
+  <rect x="3" y="14" width="7" height="7" rx="2"/>
+  <rect x="14" y="14" width="7" height="7" rx="2"/>
+</symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24">
+  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+  <path d="M9 12l2 2 4-4"/>
+</symbol>
+
+<symbol id="i-chart" viewBox="0 0 24 24">
+  <path d="M3 3v18h18"/>
+  <path d="M7 14l4-4 4 3 6-7"/>
+  <path d="M17 6h4v4"/>
+</symbol>
+
+<symbol id="i-flame" viewBox="0 0 24 24">
+  <path d="M12 22c5 0 8-3.5 8-8 0-3.5-2-6-5-9 0 3-1 4-2 5-1-4-3-6-5-8 0 5-4 8-4 13 0 4 3 7 8 7z"/>
+  <path d="M12 22c-2 0-3-1.5-3-3.5 0-1.5 1-3 2-4 0 1.5 1 2 2 2.5 1-1 1-2 1-3 2 2 3 3.5 3 5 0 2-2 3-5 3z"/>
+</symbol>
+
+<symbol id="i-user" viewBox="0 0 24 24">
+  <circle cx="12" cy="8" r="4"/>
+  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+</symbol>
+
+<symbol id="i-search" viewBox="0 0 24 24">
+  <circle cx="10.8" cy="10.8" r="7.5"/>
+  <path d="M16.5 16.5L22 22"/>
+  <path d="M8 11h6M11 8v6"/>
+</symbol>
+
+<symbol id="i-code" viewBox="0 0 24 24">
+  <path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>
+</symbol>
+
+<symbol id="i-study" viewBox="0 0 24 24">
+  <path d="M2 9l10-6 10 6-10 6L2 9z"/>
+  <path d="M6 12v5c4 3 8 3 12 0v-5M22 9v7"/>
+</symbol>
+
+<symbol id="i-translate" viewBox="0 0 24 24">
+  <path d="M4 5h12M10 3v2M14 5c0 6-4 10-9 12"/>
+  <path d="M5 9c2 4 5 7 9 9M14 21l4-10 4 10M15.5 17h5"/>
+</symbol>
+
+<symbol id="i-slides" viewBox="0 0 24 24">
+  <rect x="3" y="3" width="18" height="13" rx="2"/>
+  <path d="M12 16v5M8 21h8M8 8h8M8 11h5"/>
+</symbol>
+
+<symbol id="i-file" viewBox="0 0 24 24">
+  <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+  <path d="M13 2v7h7M8 14h8M8 18h8"/>
+</symbol>
+
+<symbol id="i-table" viewBox="0 0 24 24">
+  <rect x="3" y="3" width="18" height="18" rx="2"/>
+  <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+</symbol>
+
+<symbol id="i-target" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9"/>
+  <circle cx="12" cy="12" r="5"/>
+  <circle cx="12" cy="12" r="1"/>
+  <path d="M16 8l5-5M17 3h4v4"/>
+</symbol>
+
+<symbol id="i-palette" viewBox="0 0 24 24">
+  <path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.5-3.3c-.8-1 .1-2.7 1.5-2.7H18a3 3 0 0 0 3-3c0-5-4-9-9-9z"/>
+  <path d="M7.5 10h.01M10 7h.01M15 7.5h.01M17 11h.01"/>
+</symbol>
+
+<symbol id="i-folder" viewBox="0 0 24 24">
+  <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+  <path d="M3 9h18"/>
+</symbol>
+
+<symbol id="i-history" viewBox="0 0 24 24">
+  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+  <path d="M3 3v5h5M12 7v5l4 2"/>
+</symbol>
+
+<symbol id="i-mic" viewBox="0 0 24 24">
+  <rect x="9" y="2" width="6" height="13" rx="3"/>
+  <path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>
+</symbol>
+
+<symbol id="i-plus" viewBox="0 0 24 24">
+  <path d="M12 5v14M5 12h14"/>
+</symbol>
+
+<symbol id="i-send" viewBox="0 0 24 24">
+  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>
+</symbol>
+
+<symbol id="i-camera" viewBox="0 0 24 24">
+  <path d="M3 8h4l2-3h6l2 3h4a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1z"/>
+  <circle cx="12" cy="13" r="4"/>
+</symbol>
+
+<symbol id="i-paperclip" viewBox="0 0 24 24">
+  <path d="M21 11.5l-8.5 8.5a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.5-8.5"/>
+</symbol>
+
+<symbol id="i-globe" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10"/>
+  <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+</symbol>
+
+<symbol id="i-lock" viewBox="0 0 24 24">
+  <rect x="4" y="10" width="16" height="12" rx="2"/>
+  <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v4"/>
+</symbol>
+
+<symbol id="i-trophy" viewBox="0 0 24 24">
+  <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>
+  <path d="M7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4"/>
+</symbol>
+</svg>
+
+<div class="app">
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">
+      <svg class="icon"><use href="#i-spark"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">NOVARA AI</div>
+      <div class="brand-sub">YOUR INTELLIGENT SPACE</div>
+    </div>
+  </div>
+  <div class="status">
+    <span class="status-dot"></span>
+    AI ONLINE
+  </div>
 </header>
 
-<main>
+<main class="main">
 
-<section id="ai" class="screen active">
+<!-- CHAT -->
+<section class="page chat-page active" id="page-chat">
+  <div class="chat-welcome" id="welcome">
+    <div class="welcome-logo">
+      <svg class="icon"><use href="#i-spark"/></svg>
+    </div>
+    <h2>Привет! Я NOVARA AI</h2>
+    <p>Твой интеллектуальный помощник. Задавай вопросы, изучай новое и создавай проекты вместе со мной.</p>
+  </div>
 
- <div class="welcome">
-  <h1>Привет! 👋</h1>
-  <p>Я NOVARA AI. Готов помочь тебе с вопросами, идеями, учёбой и многим другим.</p>
- </div>
+  <div class="chat-messages" id="messages"></div>
 
- <div class="chat-heading">💬 AI Чат</div>
+  <div class="composer-wrap">
+    <div class="attach-menu" id="attachMenu">
+      <button class="attach-option" onclick="choosePhoto()">
+        <svg class="icon"><use href="#i-camera"/></svg>
+        Фото
+      </button>
+      <button class="attach-option" onclick="chooseFile()">
+        <svg class="icon"><use href="#i-file"/></svg>
+        Файл
+      </button>
+    </div>
 
- <div class="messages" id="messages">
-  <div class="message bot">Привет! Я NOVARA AI. Чем могу помочь?</div>
- </div>
+    <div class="composer">
+      <button class="circle-btn" onclick="toggleAttach()" aria-label="Вложения">
+        <svg class="icon"><use href="#i-plus"/></svg>
+      </button>
 
- <div class="input-area">
-  <textarea id="prompt" placeholder="Напиши сообщение..." rows="1"></textarea>
-  <button id="send" type="button">➤</button>
- </div>
+      <input id="messageInput" type="text" placeholder="Напиши сообщение..." autocomplete="off">
 
- <div class="note">NOVARA AI может допускать ошибки. Проверяй важную информацию.</div>
+      <button class="circle-btn" onclick="voiceMode()" aria-label="Голосовой режим">
+        <svg class="icon"><use href="#i-mic"/></svg>
+      </button>
 
+      <button class="circle-btn send-btn" onclick="sendMessage()" aria-label="Отправить">
+        <svg class="icon"><use href="#i-send"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <input class="hidden-input" id="photoInput" type="file" accept="image/*" capture="environment">
+  <input class="hidden-input" id="fileInput" type="file">
 </section>
 
-<section id="photo" class="screen">
- <div class="page">
-  <h1>📷 Фотоанализ</h1>
-  <p class="page-description">Отправляй изображения, а NOVARA AI поможет понять, что на них изображено.</p>
+<!-- TOOLS -->
+<section class="page" id="page-tools">
+  <h1 class="page-title">Инструменты</h1>
+  <p class="page-description">Всё необходимое для работы, обучения и творчества в одном месте.</p>
 
-  <div class="feature-card">
-   <div class="feature-icon">🖼️</div>
-   <h3>Анализ изображений</h3>
-   <p>Распознавание объектов, текста и содержания фотографий.</p>
-   <div class="empty-label">Подключим на следующем этапе</div>
+  <div class="hero-card">
+    <svg class="icon hero-symbol"><use href="#i-spark"/></svg>
+    <h2>Твоя AI-лаборатория</h2>
+    <p>Используй интеллектуальные инструменты NOVARA для своих идей и проектов.</p>
   </div>
- </div>
+
+  <div class="section-label">AI инструменты</div>
+
+  <div class="grid">
+    <button class="tool-card" onclick="openTool('Поиск в интернете')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-search"/></svg></div>
+      <div class="tool-name">Поиск в интернете</div>
+      <div class="tool-desc">Находи нужную информацию</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('AI Кодер')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-code"/></svg></div>
+      <div class="tool-name">AI Кодер</div>
+      <div class="tool-desc">Создавай программы и сайты</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('AI Учёба')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-study"/></svg></div>
+      <div class="tool-name">AI Учёба</div>
+      <div class="tool-desc">Учись и разбирай задания</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('Переводчик')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-translate"/></svg></div>
+      <div class="tool-name">Переводчик</div>
+      <div class="tool-desc">Перевод текста и языков</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('Презентации')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-slides"/></svg></div>
+      <div class="tool-name">Презентации</div>
+      <div class="tool-desc">Создавай презентации</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('Документы')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-file"/></svg></div>
+      <div class="tool-name">Документы</div>
+      <div class="tool-desc">Работа с документами</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('Таблицы')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-table"/></svg></div>
+      <div class="tool-name">Таблицы</div>
+      <div class="tool-desc">Создавай и анализируй</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('Задания')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-target"/></svg></div>
+      <div class="tool-name">Задания</div>
+      <div class="tool-desc">Выполняй полезные задачи</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('Создать')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-palette"/></svg></div>
+      <div class="tool-name">Создать</div>
+      <div class="tool-desc">Придумывай новые проекты</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('Файлы')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-folder"/></svg></div>
+      <div class="tool-name">Файлы</div>
+      <div class="tool-desc">Твои рабочие материалы</div>
+    </button>
+
+    <button class="tool-card" onclick="openTool('История чатов')">
+      <div class="tool-icon"><svg class="icon"><use href="#i-history"/></svg></div>
+      <div class="tool-name">История чатов</div>
+      <div class="tool-desc">Предыдущие разговоры</div>
+    </button>
+  </div>
 </section>
 
-<section id="create" class="screen">
- <div class="page">
-  <h1>🎨 Генерация</h1>
-  <p class="page-description">Создавай изображения с помощью искусственного интеллекта.</p>
+<!-- VPN -->
+<section class="page" id="page-vpn">
+  <h1 class="page-title">NOVARA VPN</h1>
+  <p class="page-description">Твоё пространство для защищённого подключения.</p>
 
-  <div class="feature-card">
-   <div class="feature-icon">✨</div>
-   <h3>Создание изображений</h3>
-   <p>Опиши свою идею, а ИИ превратит её в изображение.</p>
-   <div class="empty-label">Подключим на следующем этапе</div>
+  <div class="hero-card" style="text-align:center;padding:30px 20px">
+    <div class="welcome-logo">
+      <svg class="icon"><use href="#i-shield"/></svg>
+    </div>
+    <h2>Защищённое соединение</h2>
+    <p>Собственный VPN-сервис NOVARA находится в разработке.</p>
   </div>
- </div>
+
+  <div class="card info-card">
+    <div class="info-icon"><svg class="icon"><use href="#i-globe"/></svg></div>
+    <div>
+      <h3>Выбор страны</h3>
+      <p>Выбор серверов будет добавлен позже</p>
+    </div>
+  </div>
+
+  <div class="card info-card">
+    <div class="info-icon"><svg class="icon"><use href="#i-lock"/></svg></div>
+    <div>
+      <h3>Защита подключения</h3>
+      <p>Настройка безопасности в разработке</p>
+    </div>
+  </div>
+
+  <button class="primary-btn" onclick="showToast('VPN пока находится в разработке')">
+    Скоро будет доступно
+  </button>
 </section>
 
-<section id="files" class="screen">
- <div class="page">
-  <h1>📁 Файлы</h1>
-  <p class="page-description">Работай с документами и файлами вместе с NOVARA AI.</p>
+<!-- STATS -->
+<section class="page" id="page-stats">
+  <h1 class="page-title">Статистика</h1>
+  <p class="page-description">Твоя активность и положение в сообществе NOVARA.</p>
 
-  <div class="feature-card">
-   <div class="feature-icon">📄</div>
-   <h3>Работа с документами</h3>
-   <p>Анализ, краткое содержание и помощь с файлами.</p>
-   <div class="empty-label">Подключим на следующем этапе</div>
+  <div class="hero-card">
+    <h2>Твой прогресс</h2>
+    <p>Развивайся, выполняй задания и получай баллы активности.</p>
   </div>
- </div>
+
+  <div class="stat-grid">
+    <div class="stat-box">
+      <div class="stat-number" id="statPoints">0</div>
+      <div class="stat-label">Баллы активности</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">—</div>
+      <div class="stat-label">Твоё место</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number" id="statMessages">0</div>
+      <div class="stat-label">Сообщений</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Выполнено заданий</div>
+    </div>
+  </div>
+
+  <div class="section-label">Рейтинг сообщества</div>
+  <div class="card info-card">
+    <div class="info-icon"><svg class="icon"><use href="#i-trophy"/></svg></div>
+    <div>
+      <h3>Топ-20 пользователей</h3>
+      <p>Рейтинг самых активных участников появится позже</p>
+    </div>
+  </div>
 </section>
 
-<section id="profile" class="screen">
- <div class="page">
-  <h1>👤 Профиль</h1>
-  <p class="page-description">Твой личный аккаунт NOVARA AI.</p>
+<!-- STREAK -->
+<section class="page" id="page-streak">
+  <h1 class="page-title">Огонёк</h1>
+  <p class="page-description">Поддерживай ежедневную активность и развивай свою серию.</p>
 
-  <div class="profile-row">
-   <span class="profile-icon">👤</span>
-   <span>Мой аккаунт</span>
+  <div class="hero-card" style="text-align:center;padding:30px 20px">
+    <svg class="icon" style="width:65px;height:65px;margin-bottom:12px">
+      <use href="#i-flame"/>
+    </svg>
+    <h2 style="font-size:35px;margin-bottom:5px">0 дней</h2>
+    <p>Твоя серия активности начнётся здесь</p>
   </div>
 
-  <div class="profile-row">
-   <span class="profile-icon">🧠</span>
-   <span>Моя память</span>
+  <div class="section-label">Твои достижения</div>
+  <div class="grid">
+    <div class="card" style="text-align:center">
+      <div class="stat-number">7</div>
+      <div class="stat-label">7 дней подряд</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="stat-number">30</div>
+      <div class="stat-label">30 дней подряд</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="stat-number">100</div>
+      <div class="stat-label">100 дней подряд</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="stat-number">365</div>
+      <div class="stat-label">365 дней подряд</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="page-profile">
+  <h1 class="page-title">Профиль</h1>
+
+  <div class="profile-top">
+    <div class="avatar" id="avatar">N</div>
+    <h2 id="profileName">Пользователь NOVARA</h2>
+    <p id="profileUsername">Telegram Mini App</p>
   </div>
 
-  <div class="profile-row">
-   <span class="profile-icon">⚙️</span>
-   <span>Настройки</span>
+  <div class="stat-grid">
+    <div class="stat-box">
+      <div class="stat-number" id="profilePoints">0</div>
+      <div class="stat-label">Баллы</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">—</div>
+      <div class="stat-label">Место в рейтинге</div>
+    </div>
   </div>
 
-  <div class="profile-row">
-   <span class="profile-icon">ℹ️</span>
-   <span>О NOVARA AI</span>
+  <div class="section-label">Аккаунт</div>
+
+  <div class="card info-card">
+    <div class="info-icon"><svg class="icon"><use href="#i-user"/></svg></div>
+    <div>
+      <h3>Личный профиль</h3>
+      <p>Информация твоего аккаунта</p>
+    </div>
   </div>
- </div>
+
+  <div class="card info-card">
+    <div class="info-icon"><svg class="icon"><use href="#i-lock"/></svg></div>
+    <div>
+      <h3>Настройки</h3>
+      <p>Настройки приложения появятся позже</p>
+    </div>
+  </div>
+
+  <div class="card info-card">
+    <div class="info-icon"><svg class="icon"><use href="#i-spark"/></svg></div>
+    <div>
+      <h3>О NOVARA AI</h3>
+      <p>Твоя интеллектуальная экосистема</p>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<nav class="bottom-nav" id="bottomNav">
+<!-- BOTTOM NAVIGATION -->
+<nav class="nav">
+  <button class="nav-item active" data-page="chat" onclick="navigate('chat',this)">
+    <svg class="icon"><use href="#i-chat"/></svg>
+    <span>Чат</span>
+  </button>
 
- <button class="nav-item" type="button" data-tab="photo">
-  <span class="nav-icon">📷</span>
-  <span>Фото</span>
- </button>
+  <button class="nav-item" data-page="tools" onclick="navigate('tools',this)">
+    <svg class="icon"><use href="#i-grid"/></svg>
+    <span>Инструменты</span>
+  </button>
 
- <button class="nav-item" type="button" data-tab="create">
-  <span class="nav-icon">🎨</span>
-  <span>Создать</span>
- </button>
+  <button class="nav-item" data-page="vpn" onclick="navigate('vpn',this)">
+    <svg class="icon"><use href="#i-shield"/></svg>
+    <span>VPN</span>
+  </button>
 
- <button class="nav-item active" type="button" data-tab="ai">
-  <span class="nav-icon">💬</span>
-  <span>AI</span>
- </button>
+  <button class="nav-item" data-page="stats" onclick="navigate('stats',this)">
+    <svg class="icon"><use href="#i-chart"/></svg>
+    <span>Статистика</span>
+  </button>
 
- <button class="nav-item" type="button" data-tab="files">
-  <span class="nav-icon">📁</span>
-  <span>Файлы</span>
- </button>
+  <button class="nav-item" data-page="streak" onclick="navigate('streak',this)">
+    <svg class="icon"><use href="#i-flame"/></svg>
+    <span>Огонёк</span>
+  </button>
 
- <button class="nav-item" type="button" data-tab="profile">
-  <span class="nav-icon">👤</span>
-  <span>Профиль</span>
- </button>
-
+  <button class="nav-item" data-page="profile" onclick="navigate('profile',this)">
+    <svg class="icon"><use href="#i-user"/></svg>
+    <span>Профиль</span>
+  </button>
 </nav>
 
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
 const tg = window.Telegram?.WebApp;
-
-const API_URL = "https://novaro.kinder333445.workers.dev/chat";
-
-let history = [];
-
-function updateAppHeight() {
- const height = tg?.viewportHeight || window.innerHeight;
- document.documentElement.style.setProperty(
-  "--app-height",
-  height + "px"
- );
+if (tg) {
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor?.("#090812");
+  tg.setBackgroundColor?.("#090812");
 }
 
-tg?.ready();
-tg?.expand();
-
-updateAppHeight();
-
-tg?.onEvent("viewportChanged", updateAppHeight);
-
-window.addEventListener("resize", updateAppHeight);
-
-function showTab(tab) {
-
- document.querySelectorAll(".screen").forEach(screen => {
-  screen.classList.remove("active");
- });
-
- const selected = document.getElementById(tab);
-
- if (selected) {
-  selected.classList.add("active");
- }
-
- document.querySelectorAll(".nav-item").forEach(item => {
-  item.classList.toggle("active", item.dataset.tab === tab);
- });
-
+function updateHeight() {
+  const height = tg?.viewportHeight || window.innerHeight;
+  document.documentElement.style.setProperty("--app-height", height + "px");
 }
 
-document.querySelectorAll(".nav-item").forEach(button => {
- button.addEventListener("click", () => {
-  showTab(button.dataset.tab);
- });
+updateHeight();
+window.addEventListener("resize", updateHeight);
+tg?.onEvent?.("viewportChanged", updateHeight);
+
+function navigate(page, button) {
+  document.querySelectorAll(".page").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-item").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  document.getElementById("page-" + page)?.classList.add("active");
+
+  if (button) button.classList.add("active");
+
+  if (page === "profile") loadProfile();
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+function openTool(name) {
+  navigate("chat", document.querySelector('[data-page="chat"]'));
+
+  const input = document.getElementById("messageInput");
+  input.value = "Помоги мне с инструментом: " + name;
+  input.focus();
+
+  showToast("Инструмент: " + name);
+}
+
+function toggleAttach() {
+  document.getElementById("attachMenu").classList.toggle("show");
+}
+
+function choosePhoto() {
+  document.getElementById("attachMenu").classList.remove("show");
+  document.getElementById("photoInput").click();
+}
+
+function chooseFile() {
+  document.getElementById("attachMenu").classList.remove("show");
+  document.getElementById("fileInput").click();
+}
+
+document.getElementById("photoInput").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (file) showToast("Фото выбрано. Подключение анализа добавим отдельно.");
 });
 
+document.getElementById("fileInput").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (file) showToast("Файл выбран. Подключение обработки добавим отдельно.");
+});
+
+function voiceMode() {
+  showToast("Голосовой режим подключим следующим этапом.");
+}
+
+let history = [];
+let messageCount = 0;
+
 function addMessage(text, role) {
+  document.getElementById("welcome").style.display = "none";
 
- const element = document.createElement("div");
+  const messages = document.getElementById("messages");
+  const item = document.createElement("div");
 
- element.className = "message " + (role === "user" ? "user" : "bot");
- element.textContent = text;
+  item.className = "message " + role;
+  item.textContent = text;
 
- const box = document.getElementById("messages");
+  messages.appendChild(item);
+  messages.scrollTop = messages.scrollHeight;
 
- box.appendChild(element);
- box.scrollTop = box.scrollHeight;
-
- return element;
+  return item;
 }
 
 async function sendMessage() {
+  const input = document.getElementById("messageInput");
+  const text = input.value.trim();
 
- const input = document.getElementById("prompt");
- const button = document.getElementById("send");
+  if (!text) return;
 
- const text = input.value.trim();
+  input.value = "";
+  document.getElementById("attachMenu").classList.remove("show");
 
- if (!text || button.disabled) return;
-
- if (!tg?.initData) {
-  addMessage("Открой NOVARA AI через Telegram, чтобы пользоваться чатом.", "bot");
-  return;
- }
-
- input.value = "";
-
- addMessage(text, "user");
-
- history.push({
-  role: "user",
-  content: text
- });
-
- button.disabled = true;
-
- const loading = addMessage("NOVARA думает...", "bot");
-
- try {
-
-  const response = await fetch(API_URL, {
-   method: "POST",
-   headers: {
-    "Content-Type": "application/json"
-   },
-   body: JSON.stringify({
-    initData: tg.initData,
-    messages: history.slice(-20)
-   })
-  });
-
-  const data = await response.json();
-
-  if (!response.ok || !data.ok) {
-   throw new Error(data.error || "Ошибка сервера");
-  }
-
-  const answer = data.reply || data.response || data.answer || data.message;
-
-  if (!answer) {
-   throw new Error("Сервер вернул пустой ответ");
-  }
-
-  loading.textContent = answer;
+  addMessage(text, "user");
 
   history.push({
-   role: "assistant",
-   content: answer
+    role: "user",
+    content: text
   });
 
-  history = history.slice(-20);
+  messageCount++;
+  document.getElementById("statMessages").textContent = messageCount;
 
- } catch (error) {
+  const loading = addMessage("NOVARA AI думает...", "ai");
 
-  loading.textContent = "Не удалось получить ответ: " + error.message;
+  try {
+    const response = await fetch(
+      "https://novaro.kinder333.workers.dev/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          initData: tg?.initData || "",
+          messages: history.slice(-20)
+        })
+      }
+    );
 
- } finally {
+    const data = await response.json();
 
-  button.disabled = false;
-  input.focus();
+    if (!response.ok) {
+      throw new Error(data.error || "Ошибка сервера: " + response.status);
+    }
 
- }
+    const answer =
+      data.reply ||
+      data.message ||
+      data.content ||
+      data.choices?.[0]?.message?.content ||
+      "Не удалось получить ответ.";
+
+    loading.textContent = answer;
+
+    history.push({
+      role: "assistant",
+      content: answer
+    });
+
+  } catch (error) {
+    loading.textContent =
+      "Не удалось получить ответ. Проверь подключение к серверу и попробуй ещё раз.";
+
+    console.error(error);
+  }
+
+  document.getElementById("messages").scrollTop =
+    document.getElementById("messages").scrollHeight;
 }
 
-document.getElementById("send").addEventListener("click", sendMessage);
-
-document.getElementById("prompt").addEventListener("keydown", event => {
-
- if (event.key === "Enter" && !event.shiftKey) {
-  event.preventDefault();
-  sendMessage();
- }
-
+document.getElementById("messageInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendMessage();
+  }
 });
 
-// Всегда открываем AI первой вкладкой
-showTab("ai");
+function loadProfile() {
+  const user = tg?.initDataUnsafe?.user;
 
+  if (user) {
+    const name = [user.first_name, user.last_name]
+      .filter(Boolean)
+      .join(" ");
+
+    document.getElementById("profileName").textContent =
+      name || "Пользователь NOVARA";
+
+    document.getElementById("profileUsername").textContent =
+      user.username ? "@" + user.username : "Telegram пользователь";
+
+    document.getElementById("avatar").textContent =
+      (user.first_name || "N").charAt(0).toUpperCase();
+  }
+}
 </script>
 
 </body>
