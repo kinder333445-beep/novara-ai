@@ -1,283 +1,312 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#090711">
 <title>NOVARA AI</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- background:#090711;
- color:white;
- font-family:Arial,sans-serif;
- height:100vh;
- height:100dvh;
- overflow:hidden;
+* {
+ box-sizing: border-box;
 }
 
-.app{
- height:100%;
- display:flex;
- flex-direction:column;
- max-width:700px;
- margin:auto;
+html, body {
+ margin: 0;
+ padding: 0;
+ width: 100%;
+ height: 100%;
+ overflow: hidden;
+ background: #090711;
+ color: white;
+ font-family: Arial, sans-serif;
 }
 
-header{
- padding:18px 20px 14px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-shrink:0;
+body {
+ position: fixed;
+ inset: 0;
 }
 
-.logo{
- font-size:23px;
- font-weight:800;
- letter-spacing:1px;
+.app {
+ position: fixed;
+ inset: 0;
+ width: 100%;
+ height: var(--app-height, 100dvh);
+ display: flex;
+ flex-direction: column;
+ overflow: hidden;
+ background: #090711;
 }
 
-.logo span{color:#a879ff}
-
-.status{
- font-size:11px;
- color:#b9a2ff;
+header {
+ height: 62px;
+ min-height: 62px;
+ padding: 0 18px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
 }
 
-main{
- flex:1;
- min-height:0;
- overflow:hidden;
- padding:0 16px;
+.logo {
+ font-size: 22px;
+ font-weight: 800;
+ letter-spacing: 1px;
 }
 
-.screen{
- display:none;
- height:100%;
- overflow-y:auto;
+.logo span {
+ color: #a879ff;
 }
 
-.screen.active{display:block}
-
-#ai.screen.active{
- display:flex;
- flex-direction:column;
+.status {
+ color: #b9a2ff;
+ font-size: 10px;
 }
 
-.welcome{
- margin:8px 0 18px;
- padding:22px 18px;
- border-radius:20px;
- background:linear-gradient(135deg,#241345,#111024);
- border:1px solid #39245c;
+main {
+ flex: 1 1 0;
+ min-height: 0;
+ overflow: hidden;
+ padding: 0 15px;
 }
 
-.welcome h1{
- font-size:23px;
- margin:0 0 9px;
+.screen {
+ display: none;
+ height: 100%;
+ overflow-y: auto;
 }
 
-.welcome p{
- color:#c4bad7;
- font-size:13px;
- line-height:1.5;
- margin:0;
+.screen.active {
+ display: block;
 }
 
-.chat-heading{
- font-size:19px;
- font-weight:bold;
- padding:12px 2px;
- flex-shrink:0;
+#ai.screen.active {
+ display: flex;
+ flex-direction: column;
 }
 
-.messages{
- flex:1;
- min-height:100px;
- overflow-y:auto;
- display:flex;
- flex-direction:column;
- gap:12px;
- padding:8px 2px 15px;
+.welcome {
+ flex-shrink: 0;
+ margin: 7px 0 12px;
+ padding: 18px;
+ border-radius: 19px;
+ background: linear-gradient(135deg,#241345,#111024);
+ border: 1px solid #39245c;
 }
 
-.message{
- max-width:88%;
- padding:13px 15px;
- border-radius:16px;
- font-size:14px;
- line-height:1.5;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
+.welcome h1 {
+ font-size: 22px;
+ margin: 0 0 8px;
 }
 
-.user{
- align-self:flex-end;
- background:#7041bc;
+.welcome p {
+ color: #c4bad7;
+ font-size: 13px;
+ line-height: 1.5;
+ margin: 0;
 }
 
-.bot{
- align-self:flex-start;
- background:#1b1727;
- border:1px solid #30283e;
+.chat-heading {
+ font-size: 18px;
+ font-weight: bold;
+ padding: 9px 2px;
+ flex-shrink: 0;
 }
 
-.input-area{
- display:flex;
- gap:8px;
- align-items:flex-end;
- background:#171321;
- border:1px solid #352b45;
- padding:8px;
- border-radius:16px;
- flex-shrink:0;
- margin:8px 0 10px;
+.messages {
+ flex: 1 1 0;
+ min-height: 60px;
+ overflow-y: auto;
+ display: flex;
+ flex-direction: column;
+ gap: 11px;
+ padding: 8px 2px 14px;
 }
 
-textarea{
- flex:1;
- background:transparent;
- color:white;
- border:0;
- outline:0;
- resize:none;
- font:14px Arial;
- min-height:42px;
- max-height:110px;
- padding:12px 5px;
+.message {
+ max-width: 88%;
+ padding: 12px 14px;
+ border-radius: 16px;
+ font-size: 14px;
+ line-height: 1.5;
+ white-space: pre-wrap;
+ overflow-wrap: anywhere;
 }
 
-textarea::placeholder{color:#82798f}
-
-button{font-family:Arial;cursor:pointer}
-
-#send{
- border:0;
- color:white;
- background:#8050d9;
- padding:13px 17px;
- border-radius:12px;
- font-size:17px;
+.user {
+ align-self: flex-end;
+ background: #7041bc;
 }
 
-#send:disabled{opacity:.5}
-
-.note{
- font-size:10px;
- color:#8f879b;
- text-align:center;
- padding-bottom:5px;
- flex-shrink:0;
+.bot {
+ align-self: flex-start;
+ background: #1b1727;
+ border: 1px solid #30283e;
 }
 
-.bottom-nav{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:3px;
- padding:9px 7px calc(9px + env(safe-area-inset-bottom));
- background:#100d19;
- border-top:1px solid #292337;
- flex-shrink:0;
+.input-area {
+ display: flex;
+ flex-shrink: 0;
+ gap: 8px;
+ align-items: flex-end;
+ background: #171321;
+ border: 1px solid #352b45;
+ padding: 8px;
+ border-radius: 16px;
+ margin: 7px 0 8px;
 }
 
-.nav-item{
- border:0;
- background:transparent;
- color:#898294;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:5px;
- padding:7px 2px;
- border-radius:13px;
- font-size:10px;
- min-width:0;
+textarea {
+ flex: 1;
+ min-width: 0;
+ background: transparent;
+ color: white;
+ border: 0;
+ outline: 0;
+ resize: none;
+ font: 14px Arial;
+ min-height: 42px;
+ max-height: 100px;
+ padding: 12px 5px;
 }
 
-.nav-icon{font-size:21px}
-
-.nav-item.active{
- color:white;
- background:#30204c;
+textarea::placeholder {
+ color: #82798f;
 }
 
-.nav-item.active .nav-icon{
- color:#bd91ff;
+#send {
+ border: 0;
+ color: white;
+ background: #8050d9;
+ padding: 13px 17px;
+ border-radius: 12px;
+ font-size: 17px;
 }
 
-.page{
- padding:12px 2px 25px;
+#send:disabled {
+ opacity: .5;
 }
 
-.page h1{
- font-size:24px;
- margin:12px 0 8px;
+.note {
+ font-size: 10px;
+ color: #8f879b;
+ text-align: center;
+ padding-bottom: 5px;
+ flex-shrink: 0;
 }
 
-.page-description{
- color:#a49bad;
- font-size:14px;
- line-height:1.5;
- margin-bottom:22px;
+.bottom-nav {
+ position: relative;
+ z-index: 10;
+ display: grid;
+ grid-template-columns: repeat(5, minmax(0, 1fr));
+ gap: 3px;
+ width: 100%;
+ flex: 0 0 auto;
+ margin-top: auto;
+ padding: 8px 7px calc(8px + env(safe-area-inset-bottom, 0px));
+ background: #100d19;
+ border-top: 1px solid #292337;
 }
 
-.feature-card{
- background:#171321;
- border:1px solid #30283e;
- border-radius:18px;
- padding:18px;
- margin-bottom:12px;
+.nav-item {
+ border: 0;
+ background: transparent;
+ color: #898294;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 4px;
+ padding: 7px 2px;
+ border-radius: 13px;
+ font-size: 10px;
+ min-width: 0;
 }
 
-.feature-icon{
- font-size:30px;
- margin-bottom:12px;
+.nav-icon {
+ font-size: 21px;
+ line-height: 1.2;
 }
 
-.feature-card h3{
- font-size:16px;
- margin:0 0 7px;
+.nav-item.active {
+ color: white;
+ background: #30204c;
 }
 
-.feature-card p{
- color:#a49bad;
- font-size:13px;
- line-height:1.5;
- margin:0;
+.nav-item.active .nav-icon {
+ color: #bd91ff;
 }
 
-.profile-row{
- display:flex;
- align-items:center;
- gap:13px;
- background:#171321;
- border:1px solid #30283e;
- border-radius:15px;
- padding:16px;
- margin-bottom:10px;
- font-size:14px;
+.page {
+ padding: 12px 2px 25px;
 }
 
-.profile-icon{font-size:23px}
-
-.empty-label{
- color:#a49bad;
- font-size:12px;
- margin-top:10px;
+.page h1 {
+ font-size: 24px;
+ margin: 12px 0 8px;
 }
 
+.page-description {
+ color: #a49bad;
+ font-size: 14px;
+ line-height: 1.5;
+ margin-bottom: 22px;
+}
+
+.feature-card {
+ background: #171321;
+ border: 1px solid #30283e;
+ border-radius: 18px;
+ padding: 18px;
+ margin-bottom: 12px;
+}
+
+.feature-icon {
+ font-size: 30px;
+ margin-bottom: 12px;
+}
+
+.feature-card h3 {
+ font-size: 16px;
+ margin: 0 0 7px;
+}
+
+.feature-card p {
+ color: #a49bad;
+ font-size: 13px;
+ line-height: 1.5;
+ margin: 0;
+}
+
+.profile-row {
+ display: flex;
+ align-items: center;
+ gap: 13px;
+ background: #171321;
+ border: 1px solid #30283e;
+ border-radius: 15px;
+ padding: 16px;
+ margin-bottom: 10px;
+ font-size: 14px;
+}
+
+.profile-icon {
+ font-size: 23px;
+}
+
+.empty-label {
+ color: #a49bad;
+ font-size: 12px;
+ margin-top: 10px;
+}
 </style>
 </head>
 
 <body>
-<div class="app">
+
+<div class="app" id="app">
 
 <header>
  <div class="logo">NOVARA <span>AI</span></div>
@@ -286,7 +315,6 @@ button{font-family:Arial;cursor:pointer}
 
 <main>
 
-<!-- AI: ВКЛАДКА ПО УМОЛЧАНИЮ -->
 <section id="ai" class="screen active">
 
  <div class="welcome">
@@ -302,14 +330,13 @@ button{font-family:Arial;cursor:pointer}
 
  <div class="input-area">
   <textarea id="prompt" placeholder="Напиши сообщение..." rows="1"></textarea>
-  <button id="send" onclick="sendMessage()">➤</button>
+  <button id="send" type="button">➤</button>
  </div>
 
  <div class="note">NOVARA AI может допускать ошибки. Проверяй важную информацию.</div>
 
 </section>
 
-<!-- ФОТО -->
 <section id="photo" class="screen">
  <div class="page">
   <h1>📷 Фотоанализ</h1>
@@ -324,7 +351,6 @@ button{font-family:Arial;cursor:pointer}
  </div>
 </section>
 
-<!-- ГЕНЕРАЦИЯ -->
 <section id="create" class="screen">
  <div class="page">
   <h1>🎨 Генерация</h1>
@@ -339,11 +365,10 @@ button{font-family:Arial;cursor:pointer}
  </div>
 </section>
 
-<!-- ФАЙЛЫ -->
 <section id="files" class="screen">
  <div class="page">
   <h1>📁 Файлы</h1>
-  <p class="page-description">Работай с документами и другими файлами вместе с NOVARA AI.</p>
+  <p class="page-description">Работай с документами и файлами вместе с NOVARA AI.</p>
 
   <div class="feature-card">
    <div class="feature-icon">📄</div>
@@ -354,7 +379,6 @@ button{font-family:Arial;cursor:pointer}
  </div>
 </section>
 
-<!-- ПРОФИЛЬ -->
 <section id="profile" class="screen">
  <div class="page">
   <h1>👤 Профиль</h1>
@@ -379,168 +403,193 @@ button{font-family:Arial;cursor:pointer}
    <span class="profile-icon">ℹ️</span>
    <span>О NOVARA AI</span>
   </div>
-
-  <div class="empty-label">Дополнительные функции подключим позже.</div>
  </div>
 </section>
 
 </main>
 
-<!-- НИЖНЯЯ НАВИГАЦИЯ -->
-<nav class="bottom-nav">
+<nav class="bottom-nav" id="bottomNav">
 
- <button class="nav-item" onclick="showTab('photo',this)">
+ <button class="nav-item" type="button" data-tab="photo">
   <span class="nav-icon">📷</span>
   <span>Фото</span>
  </button>
 
- <button class="nav-item" onclick="showTab('create',this)">
+ <button class="nav-item" type="button" data-tab="create">
   <span class="nav-icon">🎨</span>
   <span>Создать</span>
  </button>
 
- <button class="nav-item active" onclick="showTab('ai',this)">
+ <button class="nav-item active" type="button" data-tab="ai">
   <span class="nav-icon">💬</span>
   <span>AI</span>
  </button>
 
- <button class="nav-item" onclick="showTab('files',this)">
+ <button class="nav-item" type="button" data-tab="files">
   <span class="nav-icon">📁</span>
   <span>Файлы</span>
  </button>
 
- <button class="nav-item" onclick="showTab('profile',this)">
+ <button class="nav-item" type="button" data-tab="profile">
   <span class="nav-icon">👤</span>
   <span>Профиль</span>
  </button>
 
 </nav>
+
 </div>
 
 <script>
 const tg = window.Telegram?.WebApp;
 
-tg?.ready();
-tg?.expand();
-
 const API_URL = "https://novaro.kinder333445.workers.dev/chat";
 
 let history = [];
 
-function showTab(tab,button){
+function updateAppHeight() {
+ const height = tg?.viewportHeight || window.innerHeight;
+ document.documentElement.style.setProperty(
+  "--app-height",
+  height + "px"
+ );
+}
 
- document.querySelectorAll(".screen").forEach(screen=>{
+tg?.ready();
+tg?.expand();
+
+updateAppHeight();
+
+tg?.onEvent("viewportChanged", updateAppHeight);
+
+window.addEventListener("resize", updateAppHeight);
+
+function showTab(tab) {
+
+ document.querySelectorAll(".screen").forEach(screen => {
   screen.classList.remove("active");
  });
 
- document.getElementById(tab).classList.add("active");
+ const selected = document.getElementById(tab);
 
- document.querySelectorAll(".nav-item").forEach(item=>{
-  item.classList.remove("active");
- });
-
- if(button){
-  button.classList.add("active");
- }else{
-  document.querySelectorAll(".nav-item").forEach(item=>{
-   if(item.getAttribute("onclick")?.includes("'"+tab+"'")){
-    item.classList.add("active");
-   }
-  });
+ if (selected) {
+  selected.classList.add("active");
  }
 
- tg?.BackButton?.hide();
+ document.querySelectorAll(".nav-item").forEach(item => {
+  item.classList.toggle("active", item.dataset.tab === tab);
+ });
+
 }
 
-function addMessage(text,role){
+document.querySelectorAll(".nav-item").forEach(button => {
+ button.addEventListener("click", () => {
+  showTab(button.dataset.tab);
+ });
+});
 
- const el=document.createElement("div");
+function addMessage(text, role) {
 
- el.className="message "+(role==="user"?"user":"bot");
- el.textContent=text;
+ const element = document.createElement("div");
 
- const box=document.getElementById("messages");
+ element.className = "message " + (role === "user" ? "user" : "bot");
+ element.textContent = text;
 
- box.appendChild(el);
- box.scrollTop=box.scrollHeight;
+ const box = document.getElementById("messages");
 
- return el;
+ box.appendChild(element);
+ box.scrollTop = box.scrollHeight;
+
+ return element;
 }
 
-async function sendMessage(){
+async function sendMessage() {
 
- const input=document.getElementById("prompt");
- const button=document.getElementById("send");
+ const input = document.getElementById("prompt");
+ const button = document.getElementById("send");
 
- const text=input.value.trim();
+ const text = input.value.trim();
 
- if(!text || button.disabled)return;
+ if (!text || button.disabled) return;
 
- if(!tg?.initData){
-  addMessage("Открой NOVARA AI через Telegram, чтобы пользоваться чатом.","bot");
+ if (!tg?.initData) {
+  addMessage("Открой NOVARA AI через Telegram, чтобы пользоваться чатом.", "bot");
   return;
  }
 
- input.value="";
- addMessage(text,"user");
+ input.value = "";
 
- history.push({role:"user",content:text});
+ addMessage(text, "user");
 
- button.disabled=true;
+ history.push({
+  role: "user",
+  content: text
+ });
 
- const loading=addMessage("NOVARA думает...","bot");
+ button.disabled = true;
 
- try{
+ const loading = addMessage("NOVARA думает...", "bot");
 
-  const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    initData:tg.initData,
-    messages:history.slice(-20)
+ try {
+
+  const response = await fetch(API_URL, {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json"
+   },
+   body: JSON.stringify({
+    initData: tg.initData,
+    messages: history.slice(-20)
    })
   });
 
-  const data=await response.json();
+  const data = await response.json();
 
-  if(!response.ok || !data.ok){
+  if (!response.ok || !data.ok) {
    throw new Error(data.error || "Ошибка сервера");
   }
 
-  loading.textContent=data.reply;
+  const answer = data.reply || data.response || data.answer || data.message;
+
+  if (!answer) {
+   throw new Error("Сервер вернул пустой ответ");
+  }
+
+  loading.textContent = answer;
 
   history.push({
-   role:"assistant",
-   content:data.reply
+   role: "assistant",
+   content: answer
   });
 
-  history=history.slice(-20);
+  history = history.slice(-20);
 
- }catch(error){
+ } catch (error) {
 
-  loading.textContent="Не удалось получить ответ: "+error.message;
-  loading.classList.add("error");
+  loading.textContent = "Не удалось получить ответ: " + error.message;
 
- }finally{
+ } finally {
 
-  button.disabled=false;
+  button.disabled = false;
   input.focus();
 
  }
 }
 
-document.getElementById("prompt").addEventListener("keydown",event=>{
+document.getElementById("send").addEventListener("click", sendMessage);
 
- if(event.key==="Enter" && !event.shiftKey){
+document.getElementById("prompt").addEventListener("keydown", event => {
+
+ if (event.key === "Enter" && !event.shiftKey) {
   event.preventDefault();
   sendMessage();
  }
 
 });
 
-// При открытии приложения сразу показываем AI
+// Всегда открываем AI первой вкладкой
 showTab("ai");
 
 </script>
+
 </body>
 </html>
