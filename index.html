@@ -1,149 +1,242 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090812">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090711">
 <title>NOVARA AI</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090812;color:#f5f2ff;font-family:Arial,sans-serif;overflow:hidden}
+body{margin:0;background:#090711;color:#f5f0ff;font-family:Arial,sans-serif;overflow:hidden}
 button,input{font:inherit}
 button{color:inherit;cursor:pointer}
-.app{height:100dvh;display:flex;flex-direction:column;max-width:700px;margin:auto;background:radial-gradient(ellipse at 50% 0%,#21133d 0%,#090812 48%)}
-header{height:66px;display:flex;align-items:center;padding:0 19px;border-bottom:1px solid #ffffff12;flex-shrink:0}
-.logo{font-size:21px;font-weight:800;letter-spacing:1.5px}
-.logo span{color:#a879ff}
-.status{margin-left:auto;font-size:10px;color:#a98bff;letter-spacing:1px}
-.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#a66bff;margin-right:7px;box-shadow:0 0 10px #a66bff}
-main{flex:1;overflow-y:auto;position:relative}
-.page{display:none;min-height:100%;padding:20px 17px 25px}
+.app{height:100dvh;max-width:700px;margin:auto;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#281443 0%,#100b1b 40%,#090711 75%)}
+header{height:68px;flex-shrink:0;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #ffffff12;background:#0d0a17aa}
+.logo{font-size:21px;font-weight:850;letter-spacing:1.6px}
+.logo span{color:#b48aff}
+.status{margin-left:auto;color:#b38aff;font-size:10px;letter-spacing:1.2px}
+.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#a66bff;margin-right:8px;box-shadow:0 0 12px #a66bff}
+main{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.page{display:none;min-height:100%;padding:20px 17px 26px}
 .page.active{display:block}
 .chat-page.active{display:flex;flex-direction:column}
-.welcome{text-align:center;margin:35px 0 25px}
-.ai-orb{width:75px;height:75px;margin:auto auto 17px;border-radius:25px;background:linear-gradient(145deg,#a16aff,#5422b5);box-shadow:0 0 35px #873dff66;display:grid;place-items:center;font-size:31px}
-.welcome h2{font-size:23px;margin:0 0 9px}
-.welcome p{font-size:13px;color:#928ba6;line-height:1.5;margin:0}
+.welcome{text-align:center;margin:32px 0 25px;padding:24px 12px;border:1px solid #a477ff30;border-radius:25px;background:linear-gradient(145deg,#241345,#111024);box-shadow:0 12px 40px #6c36bd20,inset 0 1px #ffffff12}
+.orb{width:82px;height:82px;margin:0 auto 17px;border-radius:27px;background:linear-gradient(145deg,#c59aff,#7538d4 55%,#38136e);display:grid;place-items:center;box-shadow:0 0 35px #914dff75,inset 0 2px 5px #ffffff70}
+.orb svg{width:43px;height:43px;filter:drop-shadow(0 3px 8px #2b075c)}
+.welcome h2{font-size:22px;margin:0 0 9px}
+.welcome p{font-size:13px;color:#a89bbd;line-height:1.6;margin:0}
 .messages{display:flex;flex-direction:column;gap:13px;padding-bottom:15px}
-.message{max-width:88%;padding:13px 15px;border-radius:17px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.message.user{align-self:flex-end;background:linear-gradient(135deg,#713bd0,#5124a1);border-bottom-right-radius:5px}
-.message.ai{align-self:flex-start;background:#191526;border:1px solid #ffffff10;border-bottom-left-radius:5px}
+.message{max-width:89%;padding:13px 15px;border-radius:17px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user{align-self:flex-end;background:linear-gradient(135deg,#8249df,#51249d);border:1px solid #c09aff40;border-bottom-right-radius:5px;box-shadow:0 5px 18px #713acb25}
+.message.ai{align-self:flex-start;background:linear-gradient(145deg,#20192e,#171221);border:1px solid #ffffff12;border-bottom-left-radius:5px}
 .message.error{color:#ffaaaa;border-color:#713d48}
-.composer{margin-top:auto;padding-top:12px;position:sticky;bottom:0;background:linear-gradient(transparent,#090812 20%)}
-.composer-box{display:flex;align-items:center;gap:9px;padding:9px 10px;background:#171323;border:1px solid #49356a;border-radius:19px;box-shadow:0 0 22px #7c39ff12}
+.composer{margin-top:auto;padding-top:12px;position:sticky;bottom:0;background:linear-gradient(transparent,#090711 22%)}
+.composer-box{display:flex;align-items:center;gap:9px;padding:9px 10px;background:#171221;border:1px solid #654493;border-radius:20px;box-shadow:0 0 22px #873dff18}
 .composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:14px}
-.composer input::placeholder{color:#777087}
-.round-btn{width:38px;height:38px;flex-shrink:0;border:0;border-radius:13px;background:#292039;color:#c5a5ff;font-size:19px}
-.send-btn{background:linear-gradient(145deg,#a16aff,#672bc5);color:white}
-.bottom{height:72px;display:flex;justify-content:space-around;align-items:center;background:#100d19;border-top:1px solid #ffffff12;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom)}
-.nav-btn{border:0;background:none;color:#716b80;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:53px}
-.nav-btn .ico{font-size:21px}
-.nav-btn.active{color:#b88aff}
-.nav-btn.active .ico{filter:drop-shadow(0 0 7px #a56aff)}
-.section-title{font-size:22px;font-weight:750;margin:8px 0 7px}
-.section-sub{font-size:13px;color:#928ba6;margin:0 0 22px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tool{min-height:112px;text-align:left;border:1px solid #ffffff12;border-radius:18px;background:linear-gradient(145deg,#1d172b,#120f1c);padding:15px}
-.tool-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#7543bb,#34205c);display:grid;place-items:center;font-size:21px;margin-bottom:12px;box-shadow:0 0 17px #8b4bff22}
-.tool strong{display:block;font-size:13px;margin-bottom:5px}
-.tool small{color:#8e879e;font-size:10px}
-.panel{padding:18px;border:1px solid #ffffff12;border-radius:18px;background:#171323;margin-top:14px}
-.panel h3{margin:0 0 8px;font-size:16px}
-.panel p{font-size:13px;color:#928ba6;line-height:1.5;margin:0}
-.profile-avatar{width:75px;height:75px;border-radius:25px;background:linear-gradient(145deg,#a16aff,#5125a0);display:grid;place-items:center;font-size:28px;margin:20px auto}
+.composer input::placeholder{color:#80768e}
+.round-btn{width:39px;height:39px;flex-shrink:0;border:1px solid #ffffff10;border-radius:14px;background:linear-gradient(145deg,#332449,#21182e);color:#d1b3ff;font-size:19px}
+.send-btn{background:linear-gradient(145deg,#b184ff,#7135cf);box-shadow:0 0 16px #8746e855;color:white;border:0}
+.bottom{height:76px;flex-shrink:0;display:flex;justify-content:space-around;align-items:center;background:#100c19;border-top:1px solid #ffffff14;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{min-width:52px;border:0;background:none;color:#777083;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.nav-btn svg{width:23px;height:23px;transition:.2s}
+.nav-btn.active{color:#c09aff}
+.nav-btn.active svg{filter:drop-shadow(0 0 8px #a45bff);transform:translateY(-2px)}
+.section-title{font-size:23px;font-weight:800;margin:8px 0 7px;letter-spacing:-.4px}
+.section-sub{font-size:13px;color:#a095b2;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tool{min-height:125px;text-align:left;border:1px solid #ffffff12;border-radius:20px;background:linear-gradient(145deg,#241a34,#151020);padding:15px;position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff0b;transition:transform .18s,border-color .18s}
+.tool:active{transform:scale(.97);border-color:#a477ff88}
+.tool:before{content:"";position:absolute;width:90px;height:90px;right:-40px;top:-40px;border-radius:50%;background:#9d5bff12;filter:blur(15px)}
+.tool-icon{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#9a62e8,#54258c 65%,#32164f);display:grid;place-items:center;margin-bottom:13px;box-shadow:0 5px 17px #8c4de944,inset 0 1px 3px #ffffff55}
+.tool-icon svg{width:27px;height:27px;filter:drop-shadow(0 2px 4px #210c40)}
+.tool strong{display:block;font-size:13px;margin-bottom:5px;position:relative}
+.tool small{color:#a094b2;font-size:10px;position:relative}
+.panel{padding:19px;border:1px solid #ffffff14;border-radius:20px;background:linear-gradient(145deg,#21182e,#15101e);margin-top:14px;box-shadow:inset 0 1px #ffffff09}
+.panel h3{margin:0 0 9px;font-size:16px}
+.panel p{font-size:13px;color:#a095b2;line-height:1.6;margin:0}
+.stat-number{font-size:28px;font-weight:800;color:#c09aff;margin-top:12px}
+.profile-avatar{width:80px;height:80px;border-radius:27px;background:linear-gradient(145deg,#bd91ff,#7134c7,#37145f);display:grid;place-items:center;font-size:29px;font-weight:bold;margin:20px auto;box-shadow:0 0 30px #8b4bff55}
 .profile-name{text-align:center;font-size:19px;font-weight:700}
-.profile-info{text-align:center;color:#928ba6;font-size:12px;margin-top:7px}
-.stat-number{font-size:27px;font-weight:800;color:#bd94ff;margin-top:10px}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#292039;border:1px solid #7550a4;padding:12px 17px;border-radius:12px;font-size:12px;z-index:10;display:none;max-width:90%;text-align:center}
-.file-label{display:grid;place-items:center}
+.profile-info{text-align:center;color:#a095b2;font-size:12px;margin-top:7px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#292039;border:1px solid #7550a4;padding:12px 17px;border-radius:13px;font-size:12px;z-index:10;display:none;max-width:90%;text-align:center}
 #fileInput{display:none}
+.file-label{display:grid;place-items:center}
 </style>
 </head>
+
 <body>
+
+<!-- Иконки NOVARA -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="iconGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f0d8ff"/>
+<stop offset=".5" stop-color="#c08aff"/>
+<stop offset="1" stop-color="#7436d1"/>
+</linearGradient>
+</defs>
+
+<symbol id="i-spark" viewBox="0 0 24 24">
+<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" fill="url(#iconGradient)"/>
+<path d="M19 2l.8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2z" fill="#fff"/>
+</symbol>
+<symbol id="i-chat" viewBox="0 0 24 24">
+<path d="M4 5.5A3.5 3.5 0 017.5 2h9A3.5 3.5 0 0120 5.5v7a3.5 3.5 0 01-3.5 3.5H10l-5 4v-4.8A3.5 3.5 0 014 12.5z" fill="url(#iconGradient)"/>
+<path d="M8 8h8M8 11.5h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-tools" viewBox="0 0 24 24">
+<rect x="3" y="3" width="8" height="8" rx="2" fill="url(#iconGradient)"/>
+<rect x="13" y="3" width="8" height="8" rx="2" fill="#a16be9"/>
+<rect x="3" y="13" width="8" height="8" rx="2" fill="#8950d3"/>
+<rect x="13" y="13" width="8" height="8" rx="2" fill="url(#iconGradient)"/>
+</symbol>
+<symbol id="i-shield" viewBox="0 0 24 24">
+<path d="M12 2L21 5v6c0 5.4-3.8 9-9 11-5.2-2-9-5.6-9-11V5z" fill="url(#iconGradient)"/>
+<path d="M8 12l2.5 2.5L16 9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-stats" viewBox="0 0 24 24">
+<path d="M3 20V11h4v9zM10 20V4h4v16zM17 20V8h4v12z" fill="url(#iconGradient)"/>
+<path d="M2 21h20" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-fire" viewBox="0 0 24 24">
+<path d="M13 2c1 5-4 6-2 10 1-2 3-3 4-5 4 4 6 8 3 12-3 5-12 4-14-1C2 13 7 9 9 6c0 4 1 5 2 6 0-4 1-7 2-10z" fill="url(#iconGradient)"/>
+<path d="M12 14c2 2 2 4 0 6-2-1-3-3 0-6z" fill="#fff0ff"/>
+</symbol>
+<symbol id="i-user" viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="5" fill="url(#iconGradient)"/>
+<path d="M3 21c0-5 3.5-8 9-8s9 3 9 8z" fill="url(#iconGradient)"/>
+</symbol>
+<symbol id="i-search" viewBox="0 0 24 24">
+<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="url(#iconGradient)" stroke-width="3"/>
+<path d="M15.5 15.5L21 21" stroke="#ead7ff" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-code" viewBox="0 0 24 24">
+<path d="M8 5L2 12l6 7M16 5l6 7-6 7M14 3l-4 18" fill="none" stroke="url(#iconGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-book" viewBox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h6v17H5a2 2 0 01-2-2zM21 5a2 2 0 00-2-2h-6v17h6a2 2 0 002-2z" fill="url(#iconGradient)"/>
+<path d="M6 7h2M6 10h2M16 7h2M16 10h2" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-translate" viewBox="0 0 24 24">
+<path d="M3 5h12M9 3v2m-4 4c2 3 4 5 7 6m-7 0c3-2 5-5 6-9M13 21l4-10 4 10m-6.5-3h5" fill="none" stroke="url(#iconGradient)" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-slides" viewBox="0 0 24 24">
+<rect x="3" y="3" width="18" height="14" rx="2" fill="url(#iconGradient)"/>
+<path d="M12 17v4M8 21h8M7 7h10M7 11h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-file" viewBox="0 0 24 24">
+<path d="M6 2h8l5 5v15H6a2 2 0 01-2-2V4a2 2 0 012-2z" fill="url(#iconGradient)"/>
+<path d="M14 2v6h5M8 13h8M8 17h8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-table" viewBox="0 0 24 24">
+<rect x="3" y="3" width="18" height="18" rx="2" fill="url(#iconGradient)"/>
+<path d="M3 9h18M3 15h18M9 3v18M15 3v18" stroke="#fff" stroke-width="1.3"/>
+</symbol>
+<symbol id="i-check" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10" fill="url(#iconGradient)"/>
+<path d="M7 12l3.2 3.2L17 8.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-create" viewBox="0 0 24 24">
+<path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z" fill="url(#iconGradient)"/>
+</symbol>
+<symbol id="i-history" viewBox="0 0 24 24">
+<path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.3L3 9" fill="none" stroke="url(#iconGradient)" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M3 3v6h6m3-2v5l4 2" fill="none" stroke="#e8d4ff" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+</svg>
+
 <div class="app">
 <header>
-  <div class="logo">NOVARA <span>AI</span></div>
-  <div class="status">AI ONLINE</div>
+<div class="logo">NOVARA <span>AI</span></div>
+<div class="status">AI ONLINE</div>
 </header>
 
 <main>
 <section class="page chat-page active" id="page-chat">
-  <div class="welcome" id="welcome">
-    <div class="ai-orb">✦</div>
-    <h2>Привет, я NOVARA AI</h2>
-    <p>Твой интеллектуальный помощник.<br>Чем могу помочь сегодня?</p>
-  </div>
-  <div class="messages" id="messages"></div>
-  <div class="composer">
-    <div class="composer-box">
-      <label class="round-btn file-label" for="fileInput">＋</label>
-      <input id="fileInput" type="file" multiple>
-      <input id="messageInput" type="text" placeholder="Напиши сообщение..." autocomplete="off">
-      <button class="round-btn" id="voiceBtn">♩</button>
-      <button class="round-btn send-btn" id="sendBtn">➤</button>
-    </div>
-  </div>
+<div class="welcome" id="welcome">
+<div class="orb"><svg><use href="#i-spark"/></svg></div>
+<h2>Привет, я NOVARA AI</h2>
+<p>Твой интеллектуальный помощник.<br>Чем могу помочь сегодня?</p>
+</div>
+<div class="messages" id="messages"></div>
+<div class="composer">
+<div class="composer-box">
+<label class="round-btn file-label" for="fileInput">＋</label>
+<input id="fileInput" type="file" multiple>
+<input id="messageInput" type="text" placeholder="Напиши сообщение..." autocomplete="off">
+<button class="round-btn" id="voiceBtn">♫</button>
+<button class="round-btn send-btn" id="sendBtn">➤</button>
+</div>
+</div>
 </section>
 
 <section class="page" id="page-tools">
-  <div class="section-title">Инструменты</div>
-  <p class="section-sub">Возможности NOVARA AI</p>
-  <div class="grid">
-    <button class="tool" data-prompt="Найди информацию в интернете по теме: "><div class="tool-icon">⌕</div><strong>Поиск в интернете</strong><small>Поиск информации</small></button>
-    <button class="tool" data-prompt="Помоги мне написать и исправить код: "><div class="tool-icon">⌘</div><strong>AI Кодер</strong><small>Создание и анализ кода</small></button>
-    <button class="tool" data-prompt="Помоги мне разобраться с учёбой: "><div class="tool-icon">▤</div><strong>AI Учёба</strong><small>Объяснения и обучение</small></button>
-    <button class="tool" data-prompt="Переведи следующий текст и объясни перевод: "><div class="tool-icon">文</div><strong>Переводчик</strong><small>Перевод текстов</small></button>
-    <button class="tool" data-prompt="Помоги создать презентацию на тему: "><div class="tool-icon">▧</div><strong>Презентации</strong><small>Структура и материалы</small></button>
-    <button class="tool" data-prompt="Помоги подготовить документ на тему: "><div class="tool-icon">▤</div><strong>Документы</strong><small>Работа с текстами</small></button>
-    <button class="tool" data-prompt="Помоги составить таблицу для: "><div class="tool-icon">▦</div><strong>Таблицы</strong><small>Данные и расчёты</small></button>
-    <button class="tool" data-prompt="Помоги выполнить задание: "><div class="tool-icon">✓</div><strong>Задания</strong><small>Решение задач</small></button>
-    <button class="tool" data-prompt="Помоги мне создать: "><div class="tool-icon">✧</div><strong>Создать</strong><small>Новые идеи и проекты</small></button>
-    <button class="tool" data-prompt="Помоги проанализировать файл: "><div class="tool-icon">▱</div><strong>Файлы</strong><small>Работа с файлами</small></button>
-    <button class="tool" data-action="history"><div class="tool-icon">◷</div><strong>История чатов</strong><small>История текущего сеанса</small></button>
-  </div>
+<div class="section-title">Инструменты</div>
+<p class="section-sub">Возможности NOVARA AI</p>
+<div class="grid">
+<button class="tool" data-prompt="Найди информацию в интернете по теме: "><div class="tool-icon"><svg><use href="#i-search"/></svg></div><strong>Поиск в интернете</strong><small>Поиск информации</small></button>
+<button class="tool" data-prompt="Помоги мне написать и исправить код: "><div class="tool-icon"><svg><use href="#i-code"/></svg></div><strong>AI Кодер</strong><small>Создание и анализ кода</small></button>
+<button class="tool" data-prompt="Помоги мне разобраться с учёбой: "><div class="tool-icon"><svg><use href="#i-book"/></svg></div><strong>AI Учёба</strong><small>Объяснения и обучение</small></button>
+<button class="tool" data-prompt="Переведи следующий текст и объясни перевод: "><div class="tool-icon"><svg><use href="#i-translate"/></svg></div><strong>Переводчик</strong><small>Перевод текстов</small></button>
+<button class="tool" data-prompt="Помоги создать презентацию на тему: "><div class="tool-icon"><svg><use href="#i-slides"/></svg></div><strong>Презентации</strong><small>Структура и материалы</small></button>
+<button class="tool" data-prompt="Помоги подготовить документ на тему: "><div class="tool-icon"><svg><use href="#i-file"/></svg></div><strong>Документы</strong><small>Работа с текстами</small></button>
+<button class="tool" data-prompt="Помоги составить таблицу для: "><div class="tool-icon"><svg><use href="#i-table"/></svg></div><strong>Таблицы</strong><small>Данные и расчёты</small></button>
+<button class="tool" data-prompt="Помоги выполнить задание: "><div class="tool-icon"><svg><use href="#i-check"/></svg></div><strong>Задания</strong><small>Решение задач</small></button>
+<button class="tool" data-prompt="Помоги мне создать: "><div class="tool-icon"><svg><use href="#i-create"/></svg></div><strong>Создать</strong><small>Новые идеи и проекты</small></button>
+<button class="tool" data-prompt="Помоги проанализировать файл: "><div class="tool-icon"><svg><use href="#i-file"/></svg></div><strong>Файлы</strong><small>Работа с файлами</small></button>
+<button class="tool" data-action="history"><div class="tool-icon"><svg><use href="#i-history"/></svg></div><strong>История чатов</strong><small>История текущего сеанса</small></button>
+</div>
 </section>
 
 <section class="page" id="page-vpn">
-  <div class="section-title">NOVARA VPN</div>
-  <p class="section-sub">Безопасность и приватность</p>
-  <div class="panel"><div class="tool-icon">◈</div><h3>Собственный VPN</h3><p>Здесь будет управление VPN-подключением, выбор серверов и настройки безопасности.</p><div class="stat-number">Скоро</div></div>
+<div class="section-title">NOVARA VPN</div>
+<p class="section-sub">Безопасность и приватность</p>
+<div class="panel"><div class="tool-icon"><svg><use href="#i-shield"/></svg></div><h3>Собственный VPN</h3><p>Здесь будет управление VPN-подключением, выбор серверов и настройки безопасности.</p><div class="stat-number">Скоро</div></div>
 </section>
 
 <section class="page" id="page-stats">
-  <div class="section-title">Статистика</div>
-  <p class="section-sub">Активность сообщества NOVARA AI</p>
-  <div class="panel"><h3>Твой рейтинг</h3><div class="stat-number" id="userPoints">0 баллов</div><p>Система активности будет подключена отдельно.</p></div>
-  <div class="panel"><h3>Топ-20 пользователей</h3><p>Рейтинг появится после подключения системы статистики.</p></div>
+<div class="section-title">Статистика</div>
+<p class="section-sub">Активность сообщества NOVARA AI</p>
+<div class="panel"><h3>Твой рейтинг</h3><div class="stat-number" id="userPoints">0 баллов</div><p>Система активности будет подключена отдельно.</p></div>
+<div class="panel"><h3>Топ-20 пользователей</h3><p>Рейтинг появится после подключения системы статистики.</p></div>
 </section>
 
 <section class="page" id="page-streak">
-  <div class="section-title">Огонёк</div>
-  <p class="section-sub">Твоя регулярность и достижения</p>
-  <div class="panel" style="text-align:center;padding:30px 18px"><div style="font-size:45px">♨</div><h3>Твой огонёк</h3><div class="stat-number">0 дней</div><p>Заходи каждый день, чтобы поддерживать серию активности.</p></div>
-  <div class="panel"><h3>Достижения</h3><p>Здесь появятся твои личные достижения и серии активности.</p></div>
+<div class="section-title">Огонёк</div>
+<p class="section-sub">Твоя регулярность и достижения</p>
+<div class="panel" style="text-align:center;padding:30px 18px">
+<div class="tool-icon" style="margin:0 auto 15px"><svg><use href="#i-fire"/></svg></div>
+<h3>Твой огонёк</h3><div class="stat-number">0 дней</div>
+<p>Заходи каждый день, чтобы поддерживать серию активности.</p>
+</div>
+<div class="panel"><h3>Достижения</h3><p>Здесь появятся твои личные достижения и серии активности.</p></div>
 </section>
 
 <section class="page" id="page-profile">
-  <div class="section-title">Профиль</div>
-  <div class="profile-avatar" id="profileAvatar">N</div>
-  <div class="profile-name" id="profileName">Пользователь NOVARA</div>
-  <div class="profile-info" id="profileUsername">Telegram Mini App</div>
-  <div class="panel"><h3>Баллы активности</h3><div class="stat-number">0</div></div>
-  <div class="panel"><h3>Место в рейтинге</h3><p>Пока не определено</p></div>
-  <div class="panel"><h3>Настройки</h3><p>Настройки профиля будут добавлены отдельно.</p></div>
+<div class="section-title">Профиль</div>
+<div class="profile-avatar" id="profileAvatar">N</div>
+<div class="profile-name" id="profileName">Пользователь NOVARA</div>
+<div class="profile-info" id="profileUsername">Telegram Mini App</div>
+<div class="panel"><h3>Баллы активности</h3><div class="stat-number">0</div></div>
+<div class="panel"><h3>Место в рейтинге</h3><p>Пока не определено</p></div>
+<div class="panel"><h3>Настройки</h3><p>Настройки профиля будут добавлены отдельно.</p></div>
 </section>
 </main>
 
 <nav class="bottom">
-  <button class="nav-btn active" data-page="chat"><span class="ico">✦</span>Чат AI</button>
-  <button class="nav-btn" data-page="tools"><span class="ico">▦</span>Инструменты</button>
-  <button class="nav-btn" data-page="vpn"><span class="ico">◈</span>VPN</button>
-  <button class="nav-btn" data-page="stats"><span class="ico">▥</span>Статистика</button>
-  <button class="nav-btn" data-page="streak"><span class="ico">♨</span>Огонёк</button>
-  <button class="nav-btn" data-page="profile"><span class="ico">◉</span>Профиль</button>
+<button class="nav-btn active" data-page="chat"><svg><use href="#i-chat"/></svg>Чат AI</button>
+<button class="nav-btn" data-page="tools"><svg><use href="#i-tools"/></svg>Инструменты</button>
+<button class="nav-btn" data-page="vpn"><svg><use href="#i-shield"/></svg>VPN</button>
+<button class="nav-btn" data-page="stats"><svg><use href="#i-stats"/></svg>Статистика</button>
+<button class="nav-btn" data-page="streak"><svg><use href="#i-fire"/></svg>Огонёк</button>
+<button class="nav-btn" data-page="profile"><svg><use href="#i-user"/></svg>Профиль</button>
 </nav>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -151,165 +244,156 @@ main{flex:1;overflow-y:auto;position:relative}
 "use strict";
 
 const API_URL = "https://novaro.kinder333445.workers.dev/chat";
-const tg = window.Telegram && window.Telegram.WebApp
-  ? window.Telegram.WebApp : null;
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
-if (tg) {
-  tg.ready();
-  tg.expand();
-  try { tg.setHeaderColor("#090812"); } catch(e) {}
+if(tg){
+tg.ready();
+tg.expand();
+try{tg.setHeaderColor("#090711")}catch(e){}
 }
 
-const $ = id => document.getElementById(id);
-const messagesBox = $("messages");
-const input = $("messageInput");
-const sendBtn = $("sendBtn");
-const welcome = $("welcome");
-const toastBox = $("toast");
+const $=id=>document.getElementById(id);
+const messagesBox=$("messages");
+const input=$("messageInput");
+const sendBtn=$("sendBtn");
+const welcome=$("welcome");
+const toastBox=$("toast");
 
-let history = [];
-let isSending = false;
+let history=[];
+let isSending=false;
 
-function toast(message) {
-  toastBox.textContent = message;
-  toastBox.style.display = "block";
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => {
-    toastBox.style.display = "none";
-  }, 2800);
+function toast(message){
+toastBox.textContent=message;
+toastBox.style.display="block";
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>toastBox.style.display="none",2800);
 }
 
-function showPage(name) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active", page.id === "page-" + name);
-  });
-  document.querySelectorAll(".nav-btn").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === name);
-  });
+function showPage(name){
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.toggle("active",page.id==="page-"+name);
+});
+document.querySelectorAll(".nav-btn").forEach(button=>{
+button.classList.toggle("active",button.dataset.page===name);
+});
 }
 
-document.querySelectorAll(".nav-btn").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
+document.querySelectorAll(".nav-btn").forEach(button=>{
+button.addEventListener("click",()=>showPage(button.dataset.page));
 });
 
-function addMessage(role, text, isError) {
-  welcome.style.display = "none";
-  const item = document.createElement("div");
-  item.className = "message " + role + (isError ? " error" : "");
-  item.textContent = text;
-  messagesBox.appendChild(item);
-  messagesBox.scrollTop = messagesBox.scrollHeight;
-  return item;
+function addMessage(role,text){
+welcome.style.display="none";
+const item=document.createElement("div");
+item.className="message "+role;
+item.textContent=text;
+messagesBox.appendChild(item);
+messagesBox.scrollTop=messagesBox.scrollHeight;
+return item;
 }
 
-function extractReply(data) {
-  if (typeof data === "string") return data;
-  if (!data || typeof data !== "object") return "";
-  if (typeof data.reply === "string") return data.reply;
-  if (typeof data.message === "string") return data.message;
-  if (typeof data.content === "string") return data.content;
-  if (data.choices && data.choices[0] &&
-      data.choices[0].message &&
-      typeof data.choices[0].message.content === "string") {
-    return data.choices[0].message.content;
-  }
-  return "";
+function extractReply(data){
+if(typeof data==="string")return data;
+if(!data||typeof data!=="object")return "";
+if(typeof data.reply==="string")return data.reply;
+if(typeof data.message==="string")return data.message;
+if(typeof data.content==="string")return data.content;
+if(data.choices&&data.choices[0]&&data.choices[0].message&&typeof data.choices[0].message.content==="string"){
+return data.choices[0].message.content;
+}
+return "";
 }
 
-async function sendMessage() {
-  const text = input.value.trim();
-  if (!text || isSending) return;
+async function sendMessage(){
+const text=input.value.trim();
+if(!text||isSending)return;
 
-  isSending = true;
-  sendBtn.disabled = true;
-  input.value = "";
+isSending=true;
+sendBtn.disabled=true;
+input.value="";
 
-  addMessage("user", text);
-  history.push({role:"user", content:text});
-  const typing = addMessage("ai", "NOVARA AI печатает...");
+addMessage("user",text);
+history.push({role:"user",content:text});
+const typing=addMessage("ai","NOVARA AI печатает...");
 
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({
-        initData: tg ? tg.initData : "",
-        messages: history.slice(-20)
-      })
-    });
+try{
+const response=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+initData:tg?tg.initData:"",
+messages:history.slice(-20)
+})
+});
 
-    const raw = await response.text();
-    let data;
+const raw=await response.text();
+let data;
 
-    try {
-      data = JSON.parse(raw);
-    } catch(e) {
-      throw new Error("Сервер вернул ответ в неизвестном формате.");
-    }
+try{data=JSON.parse(raw)}
+catch(e){throw new Error("Сервер вернул ответ в неизвестном формате.")}
 
-    if (!response.ok) {
-      throw new Error(data.error || data.message || ("Ошибка сервера: " + response.status));
-    }
-
-    const reply = extractReply(data);
-    if (!reply) throw new Error("Текст AI в ответе сервера не найден.");
-
-    typing.textContent = reply;
-    history.push({role:"assistant", content:reply});
-    messagesBox.scrollTop = messagesBox.scrollHeight;
-
-  } catch(error) {
-    typing.classList.add("error");
-    typing.textContent = "Не удалось получить ответ: " + (error.message || "ошибка соединения");
-    history.pop();
-    messagesBox.scrollTop = messagesBox.scrollHeight;
-  } finally {
-    isSending = false;
-    sendBtn.disabled = false;
-    input.focus();
-  }
+if(!response.ok){
+throw new Error(data.error||data.message||("Ошибка сервера: "+response.status));
 }
 
-sendBtn.addEventListener("click", sendMessage);
+const reply=extractReply(data);
+if(!reply)throw new Error("Текст AI в ответе сервера не найден.");
 
-input.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    sendMessage();
-  }
+typing.textContent=reply;
+history.push({role:"assistant",content:reply});
+messagesBox.scrollTop=messagesBox.scrollHeight;
+
+}catch(error){
+typing.classList.add("error");
+typing.textContent="Не удалось получить ответ: "+(error.message||"ошибка соединения");
+history.pop();
+messagesBox.scrollTop=messagesBox.scrollHeight;
+}finally{
+isSending=false;
+sendBtn.disabled=false;
+input.focus();
+}
+}
+
+sendBtn.addEventListener("click",sendMessage);
+input.addEventListener("keydown",event=>{
+if(event.key==="Enter"){
+event.preventDefault();
+sendMessage();
+}
 });
 
-document.querySelectorAll(".tool[data-prompt]").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage("chat");
-    input.value = button.dataset.prompt;
-    input.focus();
-  });
+document.querySelectorAll(".tool[data-prompt]").forEach(button=>{
+button.addEventListener("click",()=>{
+showPage("chat");
+input.value=button.dataset.prompt;
+input.focus();
+});
 });
 
-document.querySelectorAll(".tool[data-action='history']").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage("chat");
-    toast(history.length ? "История текущего сеанса отображается в чате." : "В этом сеансе пока нет сообщений.");
-  });
+document.querySelectorAll(".tool[data-action='history']").forEach(button=>{
+button.addEventListener("click",()=>{
+showPage("chat");
+toast(history.length?"История текущего сеанса отображается в чате.":"В этом сеансе пока нет сообщений.");
+});
 });
 
-$("voiceBtn").addEventListener("click", () => {
-  toast("Голосовой режим подключим отдельным этапом.");
+$("voiceBtn").addEventListener("click",()=>{
+toast("Голосовой режим подключим отдельным этапом.");
 });
 
-$("fileInput").addEventListener("change", event => {
-  const files = Array.from(event.target.files || []);
-  if (files.length) toast("Выбрано файлов: " + files.length + ". Отправку подключим отдельно.");
-  event.target.value = "";
+$("fileInput").addEventListener("change",event=>{
+const files=Array.from(event.target.files||[]);
+if(files.length)toast("Выбрано файлов: "+files.length+". Отправку подключим отдельно.");
+event.target.value="";
 });
 
-if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-  const user = tg.initDataUnsafe.user;
-  const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
-  $("profileName").textContent = name || "Пользователь NOVARA";
-  $("profileUsername").textContent = user.username ? "@" + user.username : "Пользователь Telegram";
-  $("profileAvatar").textContent = (user.first_name || "N").charAt(0).toUpperCase();
+if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user){
+const user=tg.initDataUnsafe.user;
+const name=[user.first_name,user.last_name].filter(Boolean).join(" ");
+$("profileName").textContent=name||"Пользователь NOVARA";
+$("profileUsername").textContent=user.username?"@"+user.username:"Пользователь Telegram";
+$("profileAvatar").textContent=(user.first_name||"N").charAt(0).toUpperCase();
 }
 })();
 </script>
