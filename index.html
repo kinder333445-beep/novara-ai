@@ -30,7 +30,6 @@ main{flex:1;overflow-y:auto;position:relative}
 .message.user{align-self:flex-end;background:linear-gradient(135deg,#713bd0,#5124a1);border-bottom-right-radius:5px}
 .message.ai{align-self:flex-start;background:#191526;border:1px solid #ffffff10;border-bottom-left-radius:5px}
 .message.error{color:#ffaaaa;border-color:#713d48}
-.typing{color:#a78be6;font-size:13px;padding:8px}
 .composer{margin-top:auto;padding-top:12px;position:sticky;bottom:0;background:linear-gradient(transparent,#090812 20%)}
 .composer-box{display:flex;align-items:center;gap:9px;padding:9px 10px;background:#171323;border:1px solid #49356a;border-radius:19px;box-shadow:0 0 22px #7c39ff12}
 .composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:14px}
@@ -45,8 +44,7 @@ main{flex:1;overflow-y:auto;position:relative}
 .section-title{font-size:22px;font-weight:750;margin:8px 0 7px}
 .section-sub{font-size:13px;color:#928ba6;margin:0 0 22px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tool{min-height:112px;text-align:left;border:1px solid #ffffff12;border-radius:18px;background:linear-gradient(145deg,#1d172b,#120f1c);padding:15px;transition:.2s}
-.tool:active{transform:scale(.97)}
+.tool{min-height:112px;text-align:left;border:1px solid #ffffff12;border-radius:18px;background:linear-gradient(145deg,#1d172b,#120f1c);padding:15px}
 .tool-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#7543bb,#34205c);display:grid;place-items:center;font-size:21px;margin-bottom:12px;box-shadow:0 0 17px #8b4bff22}
 .tool strong{display:block;font-size:13px;margin-bottom:5px}
 .tool small{color:#8e879e;font-size:10px}
@@ -60,7 +58,6 @@ main{flex:1;overflow-y:auto;position:relative}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#292039;border:1px solid #7550a4;padding:12px 17px;border-radius:12px;font-size:12px;z-index:10;display:none;max-width:90%;text-align:center}
 .file-label{display:grid;place-items:center}
 #fileInput{display:none}
-@media(min-width:600px){.page{padding-left:25px;padding-right:25px}.welcome{margin-top:55px}}
 </style>
 </head>
 <body>
@@ -83,8 +80,8 @@ main{flex:1;overflow-y:auto;position:relative}
       <label class="round-btn file-label" for="fileInput">＋</label>
       <input id="fileInput" type="file" multiple>
       <input id="messageInput" type="text" placeholder="Напиши сообщение..." autocomplete="off">
-      <button class="round-btn" id="voiceBtn" title="Голосовой режим">♩</button>
-      <button class="round-btn send-btn" id="sendBtn" title="Отправить">➤</button>
+      <button class="round-btn" id="voiceBtn">♩</button>
+      <button class="round-btn send-btn" id="sendBtn">➤</button>
     </div>
   </div>
 </section>
@@ -110,41 +107,21 @@ main{flex:1;overflow-y:auto;position:relative}
 <section class="page" id="page-vpn">
   <div class="section-title">NOVARA VPN</div>
   <p class="section-sub">Безопасность и приватность</p>
-  <div class="panel">
-    <div class="tool-icon">◈</div>
-    <h3>Собственный VPN</h3>
-    <p>Здесь будет управление VPN-подключением, выбор серверов и настройки безопасности.</p>
-    <div class="stat-number">Скоро</div>
-  </div>
+  <div class="panel"><div class="tool-icon">◈</div><h3>Собственный VPN</h3><p>Здесь будет управление VPN-подключением, выбор серверов и настройки безопасности.</p><div class="stat-number">Скоро</div></div>
 </section>
 
 <section class="page" id="page-stats">
   <div class="section-title">Статистика</div>
   <p class="section-sub">Активность сообщества NOVARA AI</p>
-  <div class="panel">
-    <h3>Твой рейтинг</h3>
-    <div class="stat-number" id="userPoints">0 баллов</div>
-    <p>Система активности будет подключена отдельно.</p>
-  </div>
-  <div class="panel">
-    <h3>Топ-20 пользователей</h3>
-    <p>Рейтинг появится после подключения системы статистики.</p>
-  </div>
+  <div class="panel"><h3>Твой рейтинг</h3><div class="stat-number" id="userPoints">0 баллов</div><p>Система активности будет подключена отдельно.</p></div>
+  <div class="panel"><h3>Топ-20 пользователей</h3><p>Рейтинг появится после подключения системы статистики.</p></div>
 </section>
 
 <section class="page" id="page-streak">
   <div class="section-title">Огонёк</div>
   <p class="section-sub">Твоя регулярность и достижения</p>
-  <div class="panel" style="text-align:center;padding:30px 18px">
-    <div style="font-size:45px">♨</div>
-    <h3>Твой огонёк</h3>
-    <div class="stat-number">0 дней</div>
-    <p>Заходи каждый день, чтобы поддерживать серию активности.</p>
-  </div>
-  <div class="panel">
-    <h3>Достижения</h3>
-    <p>Здесь появятся твои личные достижения и серии активности.</p>
-  </div>
+  <div class="panel" style="text-align:center;padding:30px 18px"><div style="font-size:45px">♨</div><h3>Твой огонёк</h3><div class="stat-number">0 дней</div><p>Заходи каждый день, чтобы поддерживать серию активности.</p></div>
+  <div class="panel"><h3>Достижения</h3><p>Здесь появятся твои личные достижения и серии активности.</p></div>
 </section>
 
 <section class="page" id="page-profile">
@@ -152,18 +129,9 @@ main{flex:1;overflow-y:auto;position:relative}
   <div class="profile-avatar" id="profileAvatar">N</div>
   <div class="profile-name" id="profileName">Пользователь NOVARA</div>
   <div class="profile-info" id="profileUsername">Telegram Mini App</div>
-  <div class="panel">
-    <h3>Баллы активности</h3>
-    <div class="stat-number">0</div>
-  </div>
-  <div class="panel">
-    <h3>Место в рейтинге</h3>
-    <p>Пока не определено</p>
-  </div>
-  <div class="panel">
-    <h3>Настройки</h3>
-    <p>Настройки профиля будут добавлены отдельно.</p>
-  </div>
+  <div class="panel"><h3>Баллы активности</h3><div class="stat-number">0</div></div>
+  <div class="panel"><h3>Место в рейтинге</h3><p>Пока не определено</p></div>
+  <div class="panel"><h3>Настройки</h3><p>Настройки профиля будут добавлены отдельно.</p></div>
 </section>
 </main>
 
@@ -182,7 +150,7 @@ main{flex:1;overflow-y:auto;position:relative}
 (() => {
 "use strict";
 
-const API_URL = "https://novaro.kinder333.workers.dev/chat";
+const API_URL = "https://novaro.kinder333445.workers.dev/chat";
 const tg = window.Telegram && window.Telegram.WebApp
   ? window.Telegram.WebApp : null;
 
@@ -218,9 +186,6 @@ function showPage(name) {
   document.querySelectorAll(".nav-btn").forEach(button => {
     button.classList.toggle("active", button.dataset.page === name);
   });
-  if (tg) {
-    try { tg.BackButton.hide(); } catch(e) {}
-  }
 }
 
 document.querySelectorAll(".nav-btn").forEach(button => {
@@ -240,7 +205,6 @@ function addMessage(role, text, isError) {
 function extractReply(data) {
   if (typeof data === "string") return data;
   if (!data || typeof data !== "object") return "";
-
   if (typeof data.reply === "string") return data.reply;
   if (typeof data.message === "string") return data.message;
   if (typeof data.content === "string") return data.content;
@@ -254,7 +218,6 @@ function extractReply(data) {
 
 async function sendMessage() {
   const text = input.value.trim();
-
   if (!text || isSending) return;
 
   isSending = true;
@@ -263,15 +226,12 @@ async function sendMessage() {
 
   addMessage("user", text);
   history.push({role:"user", content:text});
-
   const typing = addMessage("ai", "NOVARA AI печатает...");
 
   try {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
         initData: tg ? tg.initData : "",
         messages: history.slice(-20)
@@ -288,16 +248,11 @@ async function sendMessage() {
     }
 
     if (!response.ok) {
-      const serverError =
-        data.error || data.message || ("Ошибка сервера: " + response.status);
-      throw new Error(serverError);
+      throw new Error(data.error || data.message || ("Ошибка сервера: " + response.status));
     }
 
     const reply = extractReply(data);
-
-    if (!reply) {
-      throw new Error("Сервер ответил, но текст AI не найден.");
-    }
+    if (!reply) throw new Error("Текст AI в ответе сервера не найден.");
 
     typing.textContent = reply;
     history.push({role:"assistant", content:reply});
@@ -305,8 +260,7 @@ async function sendMessage() {
 
   } catch(error) {
     typing.classList.add("error");
-    typing.textContent =
-      "Не удалось получить ответ: " + (error.message || "ошибка соединения");
+    typing.textContent = "Не удалось получить ответ: " + (error.message || "ошибка соединения");
     history.pop();
     messagesBox.scrollTop = messagesBox.scrollHeight;
   } finally {
@@ -336,11 +290,7 @@ document.querySelectorAll(".tool[data-prompt]").forEach(button => {
 document.querySelectorAll(".tool[data-action='history']").forEach(button => {
   button.addEventListener("click", () => {
     showPage("chat");
-    if (history.length === 0) {
-      toast("В этом сеансе пока нет сообщений.");
-    } else {
-      toast("История текущего сеанса уже отображается в чате.");
-    }
+    toast(history.length ? "История текущего сеанса отображается в чате." : "В этом сеансе пока нет сообщений.");
   });
 });
 
@@ -350,9 +300,7 @@ $("voiceBtn").addEventListener("click", () => {
 
 $("fileInput").addEventListener("change", event => {
   const files = Array.from(event.target.files || []);
-  if (files.length) {
-    toast("Выбрано файлов: " + files.length + ". Отправку файлов подключим отдельно.");
-  }
+  if (files.length) toast("Выбрано файлов: " + files.length + ". Отправку подключим отдельно.");
   event.target.value = "";
 });
 
@@ -360,12 +308,9 @@ if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
   const user = tg.initDataUnsafe.user;
   const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
   $("profileName").textContent = name || "Пользователь NOVARA";
-  $("profileUsername").textContent = user.username
-    ? "@" + user.username : "Пользователь Telegram";
-  $("profileAvatar").textContent =
-    (user.first_name || "N").charAt(0).toUpperCase();
+  $("profileUsername").textContent = user.username ? "@" + user.username : "Пользователь Telegram";
+  $("profileAvatar").textContent = (user.first_name || "N").charAt(0).toUpperCase();
 }
-
 })();
 </script>
 </body>
